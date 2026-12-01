@@ -703,7 +703,6 @@ body.light .nban,body.light .nban *{color:#fff}
 <script>try{if(localStorage.getItem('elv1')!=='1')document.documentElement.classList.add('v2')}catch(e){document.documentElement.classList.add('v2')}</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});try{var c=JSON.parse(localStorage.getItem('el_consent')||'null');if(c&&c.a&&Date.now()-c.t<34e9)gtag('consent','update',{analytics_storage:'granted'})}catch(e){}gtag('js',new Date());gtag('config','G-8D50N5DHNX');</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8D50N5DHNX"></script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1952964860459948" crossorigin="anonymous"></script>
 </head>
 <body class="noel">
 <script>if(document.documentElement.classList.contains('v2'))document.body.classList.remove('noel')</script>
@@ -2502,7 +2501,9 @@ function lpStart(){if(lpOn)return;lpOn=true;
    var cur=-1,show=function(){var n;do{n=pool[Math.floor(Math.random()*pool.length)]}while(pool.length>1&&n===cur);cur=n;el.innerHTML=cardHTML(n);el.firstChild.classList.add('lpin')};
    show();setTimeout(function(){lpT.push(setInterval(show,1000))},k*330)})}).catch(function(){})}
 function lpStop(){lpT.forEach(clearInterval);lpT=[]}
-function showLogin(m){$('login').hidden=false;if(m)$('lmsg').textContent=m;lpStart()}
+// Pubs Google : seulement sur la page d'accueil publique (vrai contenu), jamais sur les écrans du jeu (ouverture de packs, chargement…)
+function loadAds(){if(window.__ads)return;window.__ads=1;var x=document.createElement('script');x.async=true;x.crossOrigin='anonymous';x.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1952964860459948';document.head.appendChild(x)}
+function showLogin(m){$('login').hidden=false;loadAds();if(m)$('lmsg').textContent=m;lpStart()}
 var SUPPORT_URL='';
 var HOLOC={p:[4,5,6,12,25,40],MARKET_MULT:4,SELL_MULT:2};
 function applyConfig(cfg){if(cfg.RELEASES)RELS=cfg.RELEASES;if(cfg.HOME_PIN)HPIN=cfg.HOME_PIN;if(cfg.HOME_SKIP)HSKIP=cfg.HOME_SKIP;if(cfg.HOLO)HOLOC=cfg.HOLO;if(cfg.SUPPORT_URL)SUPPORT_URL=cfg.SUPPORT_URL;if(cfg.BOARD_REWARDS)BR=cfg.BOARD_REWARDS;if(cfg.MARKET)MKC=cfg.MARKET;if(cfg.SCORE)SCORE=cfg.SCORE;if(cfg.CASINO)CASC=cfg.CASINO;if(cfg.SPIN_PRICE)SPIN_PRICE=cfg.SPIN_PRICE;RAR.forEach(function(r,i){if(cfg.RAR[i]){r.p=cfg.RAR[i].p;r.v=cfg.RAR[i].v}});PACKS.forEach(function(p){var q=cfg.PACKS.filter(function(x){return x.g===p.g})[0];if(q)p.price=q.price});WH.forEach(function(w,i){var q=cfg.WH[i];if(!q)return;w.p=q.p;if(q.v!=null)w.v=q.v;if(q.g!=null)w.g=q.g;if(w.t==='coins'){w.n=fmt(w.v)+' '+CUR;w.l=[''+w.v,CUR]}})}
