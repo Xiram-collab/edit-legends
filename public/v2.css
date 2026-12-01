@@ -1644,3 +1644,11 @@ html.v2 .acrs{display:inline-flex;gap:3px;vertical-align:middle}html.v2 .acr{dis
 .refbox .refno{width:100%;margin-top:6px}
 .refcd{letter-spacing:.1em;font-weight:800;white-space:nowrap}
 html.v2 .refbox>.bkr{display:none}
+
+/* landing : liens vers les pages publiques */
+.lp-more{max-width:820px;margin:40px auto 0;text-align:center;padding:0 16px}
+.lp-more h2{margin:0 0 10px}
+.lp-more p{color:#c9c4ec;line-height:1.6;margin:0 0 18px}
+.lp-mb{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.lp-mbtn{display:inline-block;padding:12px 22px;border-radius:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;color:#fff;background:linear-gradient(135deg,#7c5cff,#4a2fd0);border:1px solid #27e0ff}
+.lp-mbtn.ghost{background:transparent;border-color:#ffffff40}

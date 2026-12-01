@@ -67,6 +67,22 @@
     {
       "source": "/c/:id",
       "destination": "/api/c?id=:id"
+    },
+    {
+      "source": "/cartes",
+      "destination": "/api/pub?p=cartes"
+    },
+    {
+      "source": "/guide",
+      "destination": "/api/pub?p=guide"
+    },
+    {
+      "source": "/carte/:s",
+      "destination": "/api/pub?p=carte&s=:s"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/pub?p=sitemap"
     }
   ]
 }
