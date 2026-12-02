@@ -699,7 +699,7 @@ body.light .nban,body.light .nban *{color:#fff}
 .over{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 .over #ok{position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30}
 </style>
-<link rel="stylesheet" href="v2.css?v=20261202a">
+<link rel="stylesheet" href="v2.css?v=20261202b">
 <script>try{if(localStorage.getItem('elv1')!=='1')document.documentElement.classList.add('v2')}catch(e){document.documentElement.classList.add('v2')}</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});try{var c=JSON.parse(localStorage.getItem('el_consent')||'null');if(c&&c.a&&Date.now()-c.t<34e9)gtag('consent','update',{analytics_storage:'granted'})}catch(e){}gtag('js',new Date());gtag('config','G-8D50N5DHNX');</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8D50N5DHNX"></script>
@@ -965,13 +965,19 @@ function advAvail(){return ADV?ADV.days.filter(function(x){return x.open&&x.ok&&
 function advBtnH(){if(!ADV)return '';var n=advAvail();return '<button class="advb'+(n?' on':'')+'" id="advb" aria-label="Calendrier de l\'Avent"><span class="advi">🎁</span><span class="advt">Calendrier</span>'+(n?'<b class="advn">'+n+'</b>':'')+'</button>'}
 function advLeft(){var p=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'}));var m=(24-p.getHours())*60-p.getMinutes();var h=Math.floor(m/60),mn=m%60;return (h?h+' h ':'')+(mn<10&&h?'0':'')+mn+' min'}
 function advOpen(){if(!ADV)return;closePick();var d=document.createElement('div');d.id='pk';d.className='pickov';
+ var nGot=ADV.days.filter(function(x){return x.got}).length;
  var cell=function(x){var st=x.got?'got':x.open&&x.ok?'rdy':x.open?'wait':'lock';
-  return '<button class="advc '+st+'" data-d="'+x.d+'"'+(st==='rdy'?'':' disabled')+'><b>'+x.d+'</b><span>'+(x.got?'✅ '+esc(x.r):st==='rdy'?'Ouvrir !':st==='wait'?'Bientôt':x.d===ADV.today+1?'🔒 '+advLeft():'🔒')+'</span></button>'};
- d.innerHTML='<div class="pickbox advbox"><div class="advhd"><h2>🎄 Calendrier de l\'Avent</h2><p class="mut sm">Une case s\'ouvre chaque jour à minuit. Tu peux récupérer les jours d\'avant si tu les as ratés !</p></div><div class="advg">'+ADV.days.map(cell).join('')+'</div><button class="btn ghost advx" id="advx">Fermer</button></div>';
+  return '<button class="advc '+st+'" data-d="'+x.d+'"'+(st==='rdy'?'':' disabled')+'><i class="advrb"></i><b>'+x.d+'</b><span>'+(x.got?esc(x.r):st==='rdy'?'Ouvrir':st==='wait'?'Bientôt':x.d===ADV.today+1?advLeft():'')+'</span>'+(x.got?'<em class="advck">✓</em>':'')+'</button>'};
+ d.innerHTML='<div class="pickbox advbox"><button class="advclose" id="advx" aria-label="Fermer">✕</button><div class="advsnow" aria-hidden="true"></div>'+
+  '<div class="advhd"><div class="advkick">Edit Legends · Décembre</div><h2>Calendrier de l\'Avent</h2><p>Une case s\'ouvre chaque jour à <b>minuit</b>. Tu as raté un jour ? Tu peux encore le récupérer.</p>'+
+  '<div class="advprog"><i style="width:'+(nGot/ADV.days.length*100)+'%"></i></div><div class="advpt">'+nGot+' / '+ADV.days.length+' cases ouvertes</div></div>'+
+  '<div class="advg">'+ADV.days.map(cell).join('')+'</div></div>';
  document.body.appendChild(d);$('advx').onclick=closePick;d.onclick=function(e){if(e.target===d)closePick()};
  [].forEach.call(d.querySelectorAll('.advc.rdy'),function(b){b.onclick=function(){var dd=+b.dataset.d;b.disabled=true;b.classList.add('opening');
   api('advclaim',{d:dd}).then(function(r){ADV=r.advent;setState(r.state);try{sfx('buy')}catch(e){}
-   b.className='advc got pop';b.innerHTML='<b>'+dd+'</b><span>✅ '+esc(r.r)+'</span>';toast('🎁 Jour '+dd+' : '+r.r+(/Pack|Carte|Mythique/.test(r.r)?' (dans tes Packs en attente)':''));
+   b.className='advc got pop';b.innerHTML='<i class="advrb"></i><b>'+dd+'</b><span>'+esc(r.r)+'</span><em class="advck">✓</em>';
+   var g=ADV.days.filter(function(x){return x.got}).length,pb=d.querySelector('.advprog i'),pt=d.querySelector('.advpt');if(pb)pb.style.width=(g/ADV.days.length*100)+'%';if(pt)pt.textContent=g+' / '+ADV.days.length+' cases ouvertes';
+   toast('🎁 Jour '+dd+' : '+r.r+(/Pack|Carte|Mythique/.test(r.r)?' · dans tes Packs en attente':''));
    if(tab==='home')setTimeout(function(){var keep=$('pk');render();if(keep&&!$('pk'))document.body.appendChild(keep)},50)}).catch(function(e){b.disabled=false;b.classList.remove('opening');toast(e.message)})}})}
 function rHome(){
  var NW=newIds(),isNw={};NW.forEach(function(i){isNw[i]=1});

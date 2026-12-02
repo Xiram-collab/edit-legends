@@ -1662,19 +1662,44 @@ html.v2 .advb{overflow:visible}
 @keyframes advw{0%,100%{transform:rotate(0) scale(1)}8%{transform:rotate(-7deg) scale(1.06)}16%{transform:rotate(6deg) scale(1.06)}24%{transform:rotate(-4deg)}32%{transform:rotate(0) scale(1)}}
 @keyframes advs{0%{background-position:150% 0}100%{background-position:-100% 0}}
 @media(min-width:900px){html.v2 .advb{bottom:28px;left:28px;padding:12px 20px 12px 14px;font-size:17px}}
-html.v2 .advbox{max-width:620px;width:calc(100vw - 24px)}
-html.v2 .advhd{text-align:center}html.v2 .advhd h2{margin:0 0 4px}
-html.v2 .advg{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:14px 0 12px}
-@media(max-width:520px){html.v2 .advg{grid-template-columns:repeat(4,1fr)}}
-html.v2 .advc{aspect-ratio:1;border-radius:12px;border:1px solid #ffffff22;background:#1b1640;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px;font:inherit;cursor:default;min-width:0}
-html.v2 .advc b{font:800 22px/1 var(--fd,inherit)}html.v2 .advc span{font-size:10.5px;line-height:1.15;text-align:center;color:#cfc9ef;overflow:hidden;max-height:3.5em}
-html.v2 .advc.lock{opacity:.55}
-html.v2 .advc.rdy{cursor:pointer;border-color:#ffd0d0;background:radial-gradient(circle at 30% 25%,#ff6a6a,#c4061b 60%,#7d0010);box-shadow:0 0 16px #ff2a45aa;animation:advp 1.4s ease-in-out infinite}
-html.v2 .advc.rdy span{color:#fff;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
-html.v2 .advc.got{background:#123826;border-color:#3ddc8466}html.v2 .advc.got span{color:#b8f5d3}
-html.v2 .advc.pop{animation:advo .5s ease-out}html.v2 .advc.opening{opacity:.6}
-@keyframes advp{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-@keyframes advo{0%{transform:scale(.6) rotateY(90deg)}100%{transform:scale(1) rotateY(0)}}
-html.v2 .advx{width:100%}
-html.v2 .advbox>.bkr{display:none}
 html.v2 body:has(#pk) .advb,html.v2 body:has(#ov:not([hidden])) .advb{display:none}
+
+/* calendrier de l'Avent : fenêtre */
+html.v2 .advbox{position:relative;max-width:600px;width:calc(100vw - 20px);max-height:calc(100dvh - 24px);overflow:auto;padding:22px 18px 20px;border:2px solid #e8b94a;border-radius:22px;
+ background:radial-gradient(500px 260px at 50% -40px,#7a1020 0,transparent 70%),linear-gradient(180deg,#14301f 0%,#0d1f16 55%,#0a1711 100%);box-shadow:0 0 0 4px #7a102055,0 24px 60px #000a}
+html.v2 .advbox>.bkr{display:none}
+html.v2 .advsnow{position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:.5;
+ background-image:radial-gradient(2px 2px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 78% 12%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 40% 30%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 90% 40%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 25% 60%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 65% 70%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 8% 88%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 55% 92%,#fff 50%,transparent 51%);
+ background-size:100% 340px;animation:advsn 14s linear infinite}
+@keyframes advsn{from{background-position:0 0}to{background-position:0 340px}}
+html.v2 .advclose{position:absolute;top:10px;right:10px;z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid #ffffff33;background:#00000055;color:#fff;font-size:18px;cursor:pointer}
+html.v2 .advhd{position:relative;text-align:center;margin-bottom:14px}
+html.v2 .advkick{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#e8b94a;font-weight:800}
+html.v2 .advhd h2{margin:4px 0 6px;font-size:30px;line-height:1.05;color:#fff;text-shadow:0 2px 0 #7a1020,0 0 18px #ff3a4a88}
+html.v2 .advhd p{margin:0 auto 12px;max-width:420px;color:#cfe3d6;font-size:14px;line-height:1.45}
+html.v2 .advprog{height:8px;border-radius:8px;background:#ffffff1a;overflow:hidden;max-width:320px;margin:0 auto}
+html.v2 .advprog i{display:block;height:100%;background:linear-gradient(90deg,#e8b94a,#ff4a5a);border-radius:inherit;transition:width .5s}
+html.v2 .advpt{font-size:12px;color:#a9c7b4;margin-top:5px;font-weight:700}
+html.v2 .advg{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:9px}
+@media(max-width:540px){html.v2 .advg{grid-template-columns:repeat(4,1fr);gap:8px}html.v2 .advhd h2{font-size:26px}}
+html.v2 .advc{position:relative;aspect-ratio:1;border-radius:12px;border:1px solid #e8b94a55;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px;font:inherit;cursor:default;min-width:0;overflow:hidden;
+ background:linear-gradient(160deg,#1f4a31,#143222);box-shadow:inset 0 1px 0 #ffffff22,0 3px 0 #08140d}
+html.v2 .advc .advrb{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 44%,#e8b94a40 44%,#e8b94a40 56%,transparent 56%),linear-gradient(0deg,transparent 44%,#e8b94a40 44%,#e8b94a40 56%,transparent 56%)}
+html.v2 .advc b{position:relative;font:800 24px/1 var(--fd,inherit);color:#f3d27a;text-shadow:0 2px 0 #0007}
+html.v2 .advc span{position:relative;font-size:10.5px;line-height:1.15;text-align:center;color:#d7e9dd;max-height:3.5em;overflow:hidden;font-weight:600}
+html.v2 .advc.lock{filter:saturate(.6) brightness(.8)}
+html.v2 .advc.lock span:empty::before{content:"🔒";font-size:12px}
+html.v2 .advc.wait b{color:#c9d3cc}
+html.v2 .advc.rdy{cursor:pointer;border:2px solid #ffd77a;background:linear-gradient(160deg,#e0263b,#9c0a1c);box-shadow:0 0 0 2px #ff3a4a55,0 0 22px #ff2a45aa,0 3px 0 #4a0710;animation:advp 1.3s ease-in-out infinite}
+html.v2 .advc.rdy .advrb{background:linear-gradient(90deg,transparent 42%,#ffd77a 42%,#ffd77a 58%,transparent 58%),linear-gradient(0deg,transparent 42%,#ffd77a 42%,#ffd77a 58%,transparent 58%);opacity:.9}
+html.v2 .advc.rdy b{color:#fff;background:#9c0a1c;border-radius:10px;padding:3px 7px;box-shadow:0 0 0 2px #ffd77a}
+html.v2 .advc.rdy span{color:#fff;font-weight:900;text-transform:uppercase;letter-spacing:.06em;background:#9c0a1c;border-radius:6px;padding:1px 5px;margin-top:3px}
+html.v2 .advc.got{border-color:#7fe0a5;background:linear-gradient(160deg,#0f2a1c,#0b1f15)}
+html.v2 .advc.got .advrb{display:none}
+html.v2 .advc.got b{font-size:18px;color:#7fe0a5}
+html.v2 .advc.got span{color:#fff;font-size:11px}
+html.v2 .advck{position:absolute;top:4px;right:5px;font-style:normal;font-size:12px;color:#0b1f15;background:#7fe0a5;border-radius:50%;width:17px;height:17px;display:grid;place-items:center;font-weight:900}
+html.v2 .advc.pop{animation:advo .55s cubic-bezier(.2,1.4,.4,1)}
+html.v2 .advc.opening{opacity:.6;animation:none}
+@keyframes advp{0%,100%{transform:scale(1) rotate(0)}25%{transform:scale(1.05) rotate(-2deg)}50%{transform:scale(1.07) rotate(0)}75%{transform:scale(1.05) rotate(2deg)}}
+@keyframes advo{0%{transform:scale(.5) rotateY(180deg)}100%{transform:scale(1) rotateY(0)}}
