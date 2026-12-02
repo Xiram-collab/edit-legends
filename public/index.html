@@ -838,7 +838,7 @@ function quickSellOne2(i){var v=RAR[CARDS[i][2]].v;if(!(NRM(i)>1))return;S.col[i
 function quickSellAll2(keep){if(netBusy)return;keep=keep||{};var undo=[],t=0,kept=0,hm=(window.HOLOC&&HOLOC.SELL_MULT)||2;CARDS.forEach(function(c,i){var n=NRM(i),q=keep[i]||1,h0=HOL(i);undo.push([i,S.col[i],S.holo&&S.holo[i]]);if(c&&n>q){t+=(n-q)*RAR[c[2]].v;S.col[i]=q+h0}else if(c&&n>1)kept+=n-1;if(c&&h0>1&&!(keep[i]>=1e9)){t+=(h0-1)*RAR[c[2]].v*hm;S.col[i]-=h0-1;S.holo[i]=1}});if(!t){if(kept)toast('Tes doublons sont tous sur le marché ou en échange');return}S.money+=t;sfx('coin');toast('+'+fmt(t)+' '+CUR+(kept?' · '+kept+' doublon'+(kept>1?'s':'')+' gardé'+(kept>1?'s':'')+' (marché/échange)':''));quietRender();
  act({action:'sell',all:true,except:exRar}).then(function(r){setState(r.state);quietRender()}).catch(function(){undo.forEach(function(u){S.col[u[0]]=u[1];if(u[2])S.holo[u[0]]=u[2]});S.money-=t;quietRender()})}
 function setState(st){var keep={};if(S)PREFK.forEach(function(k){keep[k]=S[k]});S=st;if(keep.team)PREFK.forEach(function(k){S[k]=keep[k]});if(typeof schedPing==='function')schedPing()}
-function schedPing(){if(pingT)return;pingT=setTimeout(function(){pingT=0;doPing()},2500)}
+var lastPing=0;function schedPing(){if(pingT||Date.now()-lastPing<45000)return;pingT=setTimeout(function(){pingT=0;doPing()},2500)}
 function fmt(n){return n.toLocaleString('fr-FR')}
 function pctF(p){return (p>=1?p.toFixed(p%1?2:0):p<0.1?p.toFixed(3):p.toFixed(2)).replace('.',',')+' %'}
 function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)}
@@ -922,7 +922,7 @@ function annSeen(){try{return +localStorage.getItem('el_ann')||0}catch(e){return
 function annUnread(){var m=annSeen();return NOTIF.ann.filter(function(a){return a.id>m}).length}
 function paintBell(){var b=$('nb');if(!b)return;var n=NOTIF.reqs+annUnread()+NOTIF.notes.length;b.hidden=!n;b.textContent=n>9?'9+':n}
 var NOTSEEN=null;
-function doPing(){if(!SESSION||!S)return;api('ping').then(function(r){var old=NOTIF.reqs,oldm=NOTIF.mc;NOTIF.reqs=r.reqs||0;NOTIF.mc=r.mc||0;var oldt=NOTIF.tp+'/'+NOTIF.cp;NOTIF.tp=r.tp||0;NOTIF.cp=r.cp||0;NOTIF.ann=r.ann||[];var nid=(r.notes||[]).map(function(x){return x.id}),fresh=NOTSEEN&&nid.some(function(i){return NOTSEEN.indexOf(i)<0});NOTSEEN=nid;NOTIF.notes=r.notes||[];paintBell();if(fresh)api('me').then(function(m){setState(m.state);if(typeof setPurse==='function')setPurse();if(!document.querySelector('#pk')&&!qsMode&&!busy&&(tab==='home'||tab==='col'))render()}).catch(function(){});if((old!==NOTIF.reqs||oldm!==NOTIF.mc||oldt!==NOTIF.tp+'/'+NOTIF.cp)&&S)tabs()}).catch(function(){})}
+function doPing(){if(!SESSION||!S)return;lastPing=Date.now();api('ping').then(function(r){var old=NOTIF.reqs,oldm=NOTIF.mc;NOTIF.reqs=r.reqs||0;NOTIF.mc=r.mc||0;var oldt=NOTIF.tp+'/'+NOTIF.cp;NOTIF.tp=r.tp||0;NOTIF.cp=r.cp||0;NOTIF.ann=r.ann||[];var nid=(r.notes||[]).map(function(x){return x.id}),fresh=NOTSEEN&&nid.some(function(i){return NOTSEEN.indexOf(i)<0});NOTSEEN=nid;NOTIF.notes=r.notes||[];paintBell();if(fresh)api('me').then(function(m){setState(m.state);if(typeof setPurse==='function')setPurse();if(!document.querySelector('#pk')&&!qsMode&&!busy&&(tab==='home'||tab==='col'))render()}).catch(function(){});if((old!==NOTIF.reqs||oldm!==NOTIF.mc||oldt!==NOTIF.tp+'/'+NOTIF.cp)&&S)tabs()}).catch(function(){})}
 function openNotifs(){closePick();var m=0;NOTIF.ann.forEach(function(a){if(a.id>m)m=a.id});var un=annSeen();
  var d=document.createElement('div');d.id='pk';d.className='pickov';
  var h='<div class="pickbox wpbox" style="max-height:88vh;overflow-y:auto"><h2>Notifications</h2>';
@@ -2235,7 +2235,7 @@ function rMarket(){
  $('main').innerHTML=subnavH([['offers','Offres'],['mine','Mes offres'],['trades','Échanges'],['sold','Ventes et échanges']],mkSub,'data-mks')+'<div id="mkb"><div class="panel center mut">Chargement…</div></div>';
  bindNav('data-mks',function(v){mkSub=v;paintMarket()});
  var load=function(){api('mlist').then(function(d){mkData=d;mkData.at=Date.now()-d.now;if(tab==='mk')paintMarket()}).catch(function(e){if(tab==='mk'&&$('mkb'))$('mkb').innerHTML=errBox(e)})};
- load();clearInterval(mkT);mkT=setInterval(function(){if(tab!=='mk'){clearInterval(mkT);mkT=0;return}if(!document.querySelector('#pk')){load();doPing()}},20000)}
+ load();clearInterval(mkT);mkT=setInterval(function(){if(tab!=='mk'){clearInterval(mkT);mkT=0;return}if(!document.hidden&&!document.querySelector('#pk'))load()},45000)}
 function mkOffer(l){
  var act=l.mine?'<span class="mut sm">Ton offre</span><button class="btn sm ghost" data-mc="'+l.id+'">Annuler</button>':'<button class="btn sm gold" data-mbuy="'+l.id+'">Acheter · '+fmt(l.buynow)+' '+CUR+'</button>';
  return '<div class="panel mko"><div class="mkc" data-zi="'+l.card+'">'+cardHTML(l.card)+'</div><div class="mki"><div class="mkown '+(S.col[l.card]||l.mine?'have':'miss')+'">'+(S.col[l.card]?'Tu l\'as déjà (x'+S.col[l.card]+')':l.mine?'Tu l\'as (en vente)':'Tu ne l\'as pas')+'</div><div class="mut sm">Proposée par</div>'+mkWho(l.seller)+
@@ -2602,7 +2602,7 @@ function openAcct(){closePick();var d=document.createElement('div');d.id='pk';d.
  var armed=false;$('adel').onclick=function(){if(!armed){armed=true;this.textContent='Confirmer la suppression définitive';return}
   act({action:'delete'}).then(doLogout).catch(function(){})}}
 boot();
-setInterval(function(){if(!document.hidden)doPing()},60000);
+setInterval(function(){if(!document.hidden&&Date.now()-lastPing>110000)doPing()},120000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)doPing()});
 setInterval(function(){if(!S||$('ov').hidden===false)return;var old=S.stock;regen();if(S.stock!==old){render();return}
  var el=$('cd');if(el&&S.stock<MAXSTOCK){el.textContent=cd();var rf=$('rf');if(rf){var C=2*Math.PI*44;rf.setAttribute('stroke-dashoffset',C*(1-Math.min(1,(Date.now()-S.last)/HOUR)))};var rfb=$('rfb');if(rfb)rfb.style.width=(Math.min(1,(Date.now()-S.last)/HOUR)*100).toFixed(1)+'%'}},1000);
