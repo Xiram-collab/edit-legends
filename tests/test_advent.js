@@ -21,6 +21,8 @@ let n = 0; const ok = (m) => { n++; console.log('ok  ' + m); };
   assert.strictEqual((await h('tokB', { action: 'advclaim', d: 3 })).status, 400); ok('case 3 fermée avant minuit');
   clock = Date.parse('2026-12-02T23:00:30Z'); // 00:00:30 à Paris le 3
   me = (await h('tokB', { action: 'me' })).json; assert.ok(me.advent.days[2].open); ok('à minuit (Paris) la case 3 s\'ouvre');
+  me = (await h('tokC', { action: 'me' })).json; assert.ok(me.advent.days[1].miss && !me.advent.days[0].ok);
+  r = await h('tokC', { action: 'advclaim', d: 2 }); assert.ok(r.status === 400 && /Trop tard/.test(r.json.error)); ok('le 3 : la case du 2 ratée est perdue (et le 1er aussi)');
   assert.strictEqual((await h('tokB', { action: 'advclaim', d: 3 })).status, 400); ok('case sans cadeau : pas récupérable');
   // admin
   assert.strictEqual((await h('tokB', { action: 'aadvent' })).status, 403);

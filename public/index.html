@@ -699,7 +699,7 @@ body.light .nban,body.light .nban *{color:#fff}
 .over{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 .over #ok{position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30}
 </style>
-<link rel="stylesheet" href="v2.css?v=20261202b">
+<link rel="stylesheet" href="v2.css?v=20261202c">
 <script>try{if(localStorage.getItem('elv1')!=='1')document.documentElement.classList.add('v2')}catch(e){document.documentElement.classList.add('v2')}</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});try{var c=JSON.parse(localStorage.getItem('el_consent')||'null');if(c&&c.a&&Date.now()-c.t<34e9)gtag('consent','update',{analytics_storage:'granted'})}catch(e){}gtag('js',new Date());gtag('config','G-8D50N5DHNX');</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8D50N5DHNX"></script>
@@ -969,10 +969,10 @@ var advT=null;function advTick(){if(advT)return;var p=new Date(new Date().toLoca
 function advLeft(){var p=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'}));var m=(24-p.getHours())*60-p.getMinutes();var h=Math.floor(m/60),mn=m%60;return (h?h+' h ':'')+(mn<10&&h?'0':'')+mn+' min'}
 function advOpen(){if(!ADV)return;closePick();var d=document.createElement('div');d.id='pk';d.className='pickov';
  var nGot=ADV.days.filter(function(x){return x.got}).length;
- var cell=function(x){var st=x.got?'got':x.open&&x.ok?'rdy':x.open?'wait':'lock';
-  return '<button class="advc '+st+'" data-d="'+x.d+'"'+(st==='rdy'?'':' disabled')+'><i class="advrb"></i><b>'+x.d+'</b><span>'+(x.got?esc(x.r):st==='rdy'?'Ouvrir':st==='wait'?'Bientôt':x.d===ADV.today+1?advLeft():'')+'</span>'+(x.got?'<em class="advck">✓</em>':'')+'</button>'};
+ var cell=function(x){var st=x.got?'got':x.open&&x.ok?'rdy':x.miss?'miss':x.open?'wait':'lock';
+  return '<button class="advc '+st+'" data-d="'+x.d+'"'+(st==='rdy'?'':' disabled')+'><i class="advrb"></i><b>'+x.d+'</b><span>'+(x.got?esc(x.r):st==='rdy'?'Ouvrir':st==='miss'?'Raté':st==='wait'?'Bientôt':x.d===ADV.today+1?advLeft():'')+'</span>'+(x.got?'<em class="advck">✓</em>':'')+'</button>'};
  d.innerHTML='<div class="pickbox advbox"><button class="advclose" id="advx" aria-label="Fermer">✕</button><div class="advsnow" aria-hidden="true"></div>'+
-  '<div class="advhd"><div class="advkick">Edit Legends · Décembre</div><h2>Calendrier de l\'Avent</h2><p>Une case s\'ouvre chaque jour à <b>minuit</b>. Tu as raté un jour ? Tu peux encore le récupérer.</p>'+
+  '<div class="advhd"><div class="advkick">Edit Legends · Décembre</div><h2>Calendrier de l\'Avent</h2><p>Une case s\'ouvre chaque jour à <b>minuit</b>. Viens tous les jours : une case pas ouverte dans la journée est <b>perdue</b> !</p>'+
   '<div class="advprog"><i style="width:'+(nGot/ADV.days.length*100)+'%"></i></div><div class="advpt">'+nGot+' / '+ADV.days.length+' cases ouvertes</div></div>'+
   '<div class="advg">'+ADV.days.map(cell).join('')+'</div></div>';
  document.body.appendChild(d);$('advx').onclick=closePick;d.onclick=function(e){if(e.target===d)closePick()};
@@ -1383,7 +1383,7 @@ function rCom(){
 function errBox(e){return '<div class="panel center mut">'+esc(e&&e.message||'Erreur')+'</div>'}
 
 /* ----- casino : machine à sous, plus ou moins, pubs. Les tirages se font sur le serveur, la page affiche. ----- */
-var CASC={BETS:[10,25,50,100,250,500,1000],T3:[3,6,14,30,80,250],T2:[.3,.8,1.5,2,5,10],C2:1.7,FREE:5,SPLO:[.275,.2375,.19,.135,.1025,.06],SPHI:[.275,.2375,.19,.135,.1025,.06],CL:{lo:.22,hi:.22},CL3:.9,HL_MARGE:.95,HL_COTE_MAX:10,ADS:{coins:100,max:5,n:3,sec:5}};
+var CASC={BETS:[10,25,50,100,250,500,1000],T3:[3,6,14,30,80,250],T2:[.3,.8,1.5,2,5,10],C2:1.5,FREE:5,SPLO:[.275,.2375,.19,.135,.1025,.06],SPHI:[.275,.2375,.19,.135,.1025,.06],CL:{lo:.25,hi:.25},CL3:.9,HL_MARGE:.95,HL_COTE_MAX:10,ADS:{coins:100,max:5,n:3,sec:5}};
 var CLV='<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#3ddc84" stroke="#0b5e31" stroke-width="2"><path d="M32 30C22 30 14 24 16 15s12-9 16 0c4-9 14-9 16 0s-6 15-16 15z"/><path d="M32 34C22 34 14 40 16 49s12 9 16 0c4 9 14 9 16 0s-6-15-16-15z" transform="rotate(90 32 32)"/><path d="M32 34C22 34 14 40 16 49s12 9 16 0c4 9 14 9 16 0s-6-15-16-15z"/><path d="M32 30C22 30 14 24 16 15s12-9 16 0c4-9 14-9 16 0s-6 15-16 15z" transform="rotate(90 32 32)"/></g><circle cx="32" cy="32" r="4" fill="#0b5e31"/></svg>';
 var CSFX={tick:function(){tone(1100+Math.random()*300,.025,'square',.025)},stop:function(){tone(160,.12,'triangle',.2);tone(80,.16,'sine',.22)},
  win:function(){[523,659,784,1047].forEach(function(f,k){tone(f,.16,'square',.06,k*.08)})},
@@ -2189,7 +2189,7 @@ function adCasino(){api('acasino').then(function(d){if(!adAlive('casino'))return
   tile('Crédits dans les machines',fmt(T.cred)+' '+CUR,'pas encore encaissés')+
   tile('Coins des pubs',fmt(T.ads)+' '+CUR,'')+
   '</div><p class="mut sm" style="margin:10px 0 0">Rendu prévu de la machine : '+d.rtp.map(function(x){return 'mise '+x.b+' → '+pc(x.rtp)}).join(' · ')+'</p></div>'+
-  '<div class="panel"><h3>Joueurs qui ont le plus joué</h3>'+(d.top.length?'<div class="tw"><table class="at"><tr><th>#</th><th>Joueur</th><th>Tours</th><th>Plus ou moins</th><th>Misé</th><th>Gagné</th><th>Bilan</th><th>En machine</th></tr>'+d.top.map(function(p,k){var net=p.won-p.bet;return '<tr class="clk" data-pl="'+esc(p.id)+'"><td>'+(k+1)+'</td><td><div class="who">'+uav(p)+esc(p.name)+'</div></td><td>'+fmt(p.n)+'</td><td>'+fmt(p.hn)+'</td><td>'+fmt(p.bet)+'</td><td>'+fmt(p.won)+'</td><td style="color:'+(net>=0?'#7dffb8':'#ff6b9a')+'">'+(net>=0?'+':'−')+fmt(Math.abs(net))+'</td><td>'+fmt(p.cred)+'</td></tr>'}).join('')+'</table></div>':'<p class="mut sm">Personne n\'a encore joué.</p>')+'</div>'+
+  '<div class="panel"><h3>Tous les joueurs du casino ('+d.top.length+')</h3>'+(d.top.length?'<div class="tw"><table class="at"><tr><th>#</th><th>Joueur</th><th>Tours</th><th>Plus ou moins</th><th>Misé</th><th>Gagné</th><th>Bilan</th><th>En machine</th></tr>'+d.top.map(function(p,k){var net=p.won-p.bet;return '<tr class="clk" data-pl="'+esc(p.id)+'"><td>'+(k+1)+'</td><td><div class="who">'+uav(p)+esc(p.name)+'</div></td><td>'+fmt(p.n)+'</td><td>'+fmt(p.hn)+'</td><td>'+fmt(p.bet)+'</td><td>'+fmt(p.won)+'</td><td style="color:'+(net>=0?'#7dffb8':'#ff6b9a')+'">'+(net>=0?'+':'−')+fmt(Math.abs(net))+'</td><td>'+fmt(p.cred)+'</td></tr>'}).join('')+'</table></div>':'<p class="mut sm">Personne n\'a encore joué.</p>')+'</div>'+
   '<div class="panel"><h3>Derniers tirages</h3><div class="fl sorts" style="margin-bottom:8px">'+[['all','Tout'],['s','Machine à sous'],['h','Plus ou moins'],['win','Gagnants']].map(function(x){return '<button data-cf2="'+x[0]+'"'+(adCasF===x[0]?' class="on"':'')+'>'+x[1]+'</button>'}).join('')+'</div>'+
   (rows.length?'<div class="tw"><table class="at"><tr><th>Heure</th><th>Joueur</th><th>Jeu</th><th>Mise</th><th>Tirage</th><th>Gain</th></tr>'+rows.map(function(e){var up=e.w>(e.f?0:e.b);return '<tr class="clk" data-pl="'+esc(e.id)+'"><td style="white-space:nowrap">'+exact(new Date(e.t).toISOString())+'</td><td><div class="who">'+uav(e)+esc(e.name)+'</div></td><td>'+(e.g==='s'?'Machine':'Plus ou moins')+'</td><td>'+fmt(e.b)+'</td><td>'+resTxt(e)+'</td><td style="font-weight:700;color:'+(up?'#ffd24a':e.w?'#c9d1dc':'#ff6b9a')+'">'+(e.w?'+'+fmt(e.w):'0')+'</td></tr>'}).join('')+'</table></div>':'<p class="mut sm">Aucun tirage.</p>')+'<p class="mut sm">Les 30 derniers tirages de chaque joueur sont gardés.</p></div>';
  [].forEach.call(document.querySelectorAll('[data-cf2]'),function(b){b.onclick=function(){adCasF=b.dataset.cf2;adCasino()}});
@@ -2202,7 +2202,7 @@ function adAdvent(){api('aadvent').then(function(d){if(!adAlive('advent'))return
    '<td><input class="inp" type="number" min="0" max="10" data-k="'+k+'" data-f="n" value="'+(r.n||'')+'" placeholder="0" style="width:64px"'+(d.canEdit?'':' disabled')+'></td>'+
    '<td><select class="inp" data-k="'+k+'" data-f="g"'+(d.canEdit?'':' disabled')+'>'+opt(r.n?r.g:'')+'</select></td>'+
    '<td><b>'+fmt(d.counts[k]||0)+'</b></td></tr>'}
- $('abody').innerHTML='<div class="panel"><h3>🎄 Calendrier de l\'Avent '+d.year+'</h3><p class="mut sm">Une case par jour du 1er au '+d.days+' décembre, ouverte à minuit (heure de Paris). Les joueurs peuvent rattraper les jours ratés jusqu\'au 31 décembre. Une case sans récompense affiche « Bientôt » et ne peut pas être ouverte.</p>'+
+ $('abody').innerHTML='<div class="panel"><h3>🎄 Calendrier de l\'Avent '+d.year+'</h3><p class="mut sm">Une case par jour du 1er au '+d.days+' décembre, ouverte à minuit (heure de Paris). Chaque case ne peut être ouverte que le jour même (une case ratée est perdue). Une case sans récompense affiche « Bientôt » et ne peut pas être ouverte.</p>'+
   '<div class="tw"><table class="at"><tr><th>Jour</th><th>Coins</th><th>Nb de packs</th><th>Pack</th><th>Ouvert par</th></tr>'+rows+'</table></div>'+
   (d.canEdit?'<button class="btn gold" id="advsave" style="margin-top:12px">Enregistrer les récompenses</button>':'<p class="mut sm">Seul le propriétaire peut modifier les récompenses.</p>')+'</div>';
  if($('advsave'))$('advsave').onclick=function(){var cfg={};[].forEach.call(document.querySelectorAll('#abody [data-k]'),function(e){var k=e.dataset.k;cfg[k]=cfg[k]||{};cfg[k][e.dataset.f]=e.value});

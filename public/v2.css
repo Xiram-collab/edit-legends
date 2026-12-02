@@ -1703,3 +1703,4 @@ html.v2 .advc.pop{animation:advo .55s cubic-bezier(.2,1.4,.4,1)}
 html.v2 .advc.opening{opacity:.6;animation:none}
 @keyframes advp{0%,100%{transform:scale(1) rotate(0)}25%{transform:scale(1.05) rotate(-2deg)}50%{transform:scale(1.07) rotate(0)}75%{transform:scale(1.05) rotate(2deg)}}
 @keyframes advo{0%{transform:scale(.5) rotateY(180deg)}100%{transform:scale(1) rotateY(0)}}
+html.v2 .advc.miss{filter:grayscale(1) brightness(.55)}html.v2 .advc.miss span{color:#ff9aa5;font-weight:800;text-transform:uppercase}
