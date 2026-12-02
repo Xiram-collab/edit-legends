@@ -962,7 +962,10 @@ function noelBanner(){var m=$('main'),o=$('nban');if(o)o.remove();if(!m||tab!=='
 var DICO='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>';
 var ADV=null;
 function advAvail(){return ADV?ADV.days.filter(function(x){return x.open&&x.ok&&!x.got}).length:0}
-function advBtnH(){if(!ADV)return '';var n=advAvail();return '<button class="advb'+(n?' on':'')+'" id="advb" aria-label="Calendrier de l\'Avent"><span class="advi">🎁</span><span class="advt">Calendrier</span>'+(n?'<b class="advn">'+n+'</b>':'')+'</button>'}
+function advBtnH(){advTick();if(!ADV)return '';var n=advAvail();if(!n)return '';return '<button class="advb'+(n?' on':'')+'" id="advb" aria-label="Calendrier de l\'Avent"><span class="advi">🎁</span><span class="advt">Calendrier</span>'+(n?'<b class="advn">'+n+'</b>':'')+'</button>'}
+// À minuit (Paris), on recharge le calendrier pour faire réapparaître le bouton
+var advT=null;function advTick(){if(advT)return;var p=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'}));var ms=((24-p.getHours())*3600-p.getMinutes()*60-p.getSeconds())*1000+4000;
+ advT=setTimeout(function(){advT=null;if(!SESSION||!S)return;api('me').then(function(m){ADV=m.advent||null;setState(m.state);if(tab==='home'&&!document.querySelector('#pk')&&!busy&&!qsMode)render();else advTick()}).catch(function(){advTick()})},Math.max(5000,ms))}
 function advLeft(){var p=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'}));var m=(24-p.getHours())*60-p.getMinutes();var h=Math.floor(m/60),mn=m%60;return (h?h+' h ':'')+(mn<10&&h?'0':'')+mn+' min'}
 function advOpen(){if(!ADV)return;closePick();var d=document.createElement('div');d.id='pk';d.className='pickov';
  var nGot=ADV.days.filter(function(x){return x.got}).length;
