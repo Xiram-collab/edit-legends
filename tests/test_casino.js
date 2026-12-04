@@ -22,8 +22,11 @@ const me = async (tok) => (await call(tok, { action: 'me' })).json;
   const cf = K.cfgOf(null);
   const lo = K.rtp(cf, 10).rtp, hi = K.rtp(cf, 1000).rtp;
   assert.ok(Math.abs(lo - hi) < 1e-9, 'mêmes chances ' + lo + ' ' + hi); assert.ok(lo > 0.97 && lo < 0.995, 'rendu ' + lo);
+  { const cl = cf.CL.lo, c3 = cf.CL3, P = cf.SPLO.map((x) => x * (1 - cl)).concat([cl]), P3 = cf.SPLO.map((x) => x * (1 - c3)).concat([c3]); let w = 0, part = 0;
+    for (let a = 0; a < 7; a++) for (let d = 0; d < 7; d++) for (let e = 0; e < 7; e++) { const pr = P[a] * P[d] * (a === 6 && d === 6 ? P3 : P)[e]; if (a === 6 && d === 6 && e === 6) { w += pr; continue; } const m = K.mult(cf, [a, d, e]); if (m > 1) w += pr; if (m > 0 && m <= 1) part += pr; }
+    assert.ok(w >= 0.45 && part === 0, 'gagnant ' + w); ok('machine à sous : ' + Math.round(w * 1000) / 10 + ' % des tours rapportent plus que la mise, jamais de gain inférieur à la mise'); }
   ok('machine à sous : ~' + Math.round(lo * 1000) / 10 + ' % rendu, le même pour toutes les mises');
-  assert.strictEqual(K.mult(cf, [6, 6, 2]), 1.5); assert.strictEqual(K.mult(cf, [5, 5, 5]), 250); assert.strictEqual(K.mult(cf, [1, 1, 4]), 0.8); assert.strictEqual(K.mult(cf, [0, 3, 5]), 0); ok('combinaisons : 2 trèfles ×1,5, 3 Mythiques ×250, paire, rien');
+  assert.strictEqual(K.mult(cf, [6, 6, 2]), 1.5); assert.strictEqual(K.mult(cf, [5, 5, 5]), 150); assert.strictEqual(K.mult(cf, [1, 1, 4]), 1.3); assert.strictEqual(K.mult(cf, [0, 3, 5]), 0); ok('combinaisons : 2 trèfles ×1,5, 3 Mythiques ×150, paire, rien');
 
   // ---------- machine à sous ----------
   let r = await call('tokB', { action: 'casspin', b: 10 }); assert.strictEqual(r.status, 400); ok('pas de tour sans crédits');
