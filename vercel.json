@@ -65,6 +65,10 @@
   ],
   "rewrites": [
     {
+      "source": "/cimg/:p*",
+      "destination": "/api/img?p=:p*"
+    },
+    {
       "source": "/c/:id",
       "destination": "/api/c?id=:id"
     },

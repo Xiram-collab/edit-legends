@@ -21,6 +21,8 @@ function slugify(s) {
 }
 function imgSrc(f) {
   if (!f) return '';
+  const m = /^https?:\/\/[^/]+\/storage\/v1\/object\/public\/cards\/(.+)$/.exec(f);
+  if (m) return '/cimg/' + m[1];
   if (/^https?:\/\//.test(f)) return f;
   return '/img/' + encodeURIComponent(f) + (/-sil$/.test(f) ? '.png' : f.indexOf('.') < 0 ? '.jpg' : '');
 }
