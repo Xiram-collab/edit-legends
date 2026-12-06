@@ -111,7 +111,7 @@ body.noel .card::after{height:6px}
 
 .refid{margin:4px 0 14px;display:flex;flex-direction:column;gap:6px}.refid h3,.refh3{margin:6px 0 4px;font-size:15px}.refid label{margin-top:4px;text-align:left}#tuto p b{font:inherit;font-weight:800;text-transform:none;letter-spacing:0;color:#fff}
 .avg{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px}.avc{aspect-ratio:1;border-radius:50%;padding:0;border:3px solid transparent;background:#ffffff14;cursor:pointer;overflow:hidden;transition:transform .15s}.avc img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}.avc:hover{transform:scale(1.08)}.avc.on{border-color:#ffb020;box-shadow:0 0 14px #ffb02099}
-.refgo{width:100%;margin-top:6px}.dwarn{margin-top:4px;font-size:12.5px;color:#ffb020}.reftx.okc{color:#7dffb8}.avup{display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px dashed #ffffff55!important;color:#fff}.avup span{font-size:18px;line-height:1}.avup small{font-size:8px;font-weight:700;margin-top:2px}
+.refgo{width:100%;margin-top:6px}.ccat{margin-bottom:6px}.ccat button{font-size:12px}.dwarn{margin-top:4px;font-size:12.5px;color:#ffb020}.reftx.okc{color:#7dffb8}.avup{display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px dashed #ffffff55!important;color:#fff}.avup span{font-size:18px;line-height:1}.avup small{font-size:8px;font-weight:700;margin-top:2px}
 #tuto{position:fixed;left:0;right:0;bottom:0;z-index:9000;display:flex;justify-content:center;padding:12px;pointer-events:none}
 #tuto .tcard{pointer-events:auto;width:min(520px,100%);background:linear-gradient(180deg,#24113d,#140a24);border:1px solid #ff3d8188;border-radius:18px;padding:14px 16px;box-shadow:0 10px 40px #000c,0 0 30px #ff3d8144;animation:tupop .25s ease}
 #tuto .thd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}#tuto h3{margin:0;font-size:18px}
@@ -778,7 +778,7 @@ var PACKS=[
  {n:'Pack Légendaire+',g:4,price:2000,c:'var(--r4)',t:'1 carte Légendaire ou mieux garantie'}];
 var HOUR=3600000,MAXSTOCK=10,CUR='Coins',SPIN_PRICE=250;
 var S=null,SB=null,SESSION=null,ISADMIN=false,ISJURY=false,MYCARD=null,MKC={MIN:[20,50,200,1000,2000,3000],HOURS:12},PROFILE=null,prefT=0,netBusy=false;
-var PREFK=['vitrine','extra','team','tier','tord','tnames','jtier','jord','mute','hide','hidep','nodeco','light'];
+var PREFK=['vitrine','vith','extra','team','tier','tord','tnames','jtier','jord','mute','hide','hidep','nodeco','light'];
 function regen(){if(!S)return;var n=Date.now();if(S.stock>=MAXSTOCK){S.last=n;return}
  var k=Math.floor((n-S.last)/HOUR);if(k>0){S.stock=Math.min(MAXSTOCK,S.stock+k);S.last=S.stock>=MAXSTOCK?n:S.last+k*HOUR}}
 /* Seules les préférences (équipe, tier list, son) sont envoyées. Argent, cartes et packs ne dépendent que du serveur. */
@@ -1124,11 +1124,13 @@ var colSub='col',COLS=[['col','Collection'],['vit','Vitrine'],['tit','Titres']];
 function colNav(){return subnavH(COLS.concat([['mc','Ma carte']]),colSub,'data-ccs')}
 function bindColNav(){bindNav('data-ccs',function(v){colSub=v;render();scrollTo(0,0)})}
 function vitH(){if(!S.vitrine)S.vitrine=[null,null,null];
- return '<div class="panel vitp"><h3>Ma vitrine</h3><p class="mut sm">Choisis 3 cartes : c’est tout ce que verront les joueurs qui cliquent sur ton nom dans le classement (tes amis voient aussi ta collection).</p><div class="vitrow">'+[0,1,2].map(function(k){var i=S.vitrine[k];return '<button class="vslot'+(i==null||!S.col[i]?' empty':'')+'" data-vs="'+k+'">'+(i!=null&&S.col[i]?cardHTML(i,{hs:HS(i)}):'<span class="plus">+</span>')+'</button>'}).join('')+'</div></div>'}
-var colF=dupOnly?'own':'all';
-function colKeep(c,i,n){if(colF==='own')return n>0;if(colF==='miss')return n===0&&!c[5];if(colF==='dup')return NRM(i)>(dupKeep(mkData)[i]||1);if(colF==='hol')return HOL(i)>0;if(colF==='mk')return n>0&&!!listTag(i);return n||!c[5]}
+ return '<div class="panel vitp"><h3>Ma vitrine</h3><p class="mut sm">Choisis 3 cartes : c’est tout ce que verront les joueurs qui cliquent sur ton nom dans le classement (tes amis voient aussi ta collection).</p><div class="vitrow">'+[0,1,2].map(function(k){var i=S.vitrine[k];return '<button class="vslot'+(i==null||!S.col[i]?' empty':'')+'" data-vs="'+k+'">'+(i!=null&&S.col[i]?cardHTML(i,{hs:vitHs(k,i)}):'<span class="plus">+</span>')+'</button>'}).join('')+'</div></div>'}
+var colF=dupOnly?'own':'all',colCat=-1,CATP=['Éditeurs','Influenceurs','Maps','Structures','Creative Warriors','Buildfighters','Mappeurs','Esport'];
+function colKeep(c,i,n){if(colCat>=0&&c[1]!==colCat)return false;if(colF==='own')return n>0;if(colF==='miss')return n===0&&!c[5];if(colF==='dup')return NRM(i)>(dupKeep(mkData)[i]||1);if(colF==='hol')return HOL(i)>0;if(colF==='mk')return n>0&&!!listTag(i);return n||!c[5]}
 function colTiles(){return '<div class="ctiles">'+RAR.map(function(x,r){var tot=0,own=0,hn=0;CARDS.forEach(function(c,i){if(c&&c[2]===r){if(!c[5]||S.col[i])tot++;if(S.col[i])own++;if(HOL(i))hn++}});return {r:r,own:own,tot:tot,hn:hn}}).reverse().map(function(o){return '<button class="ctile'+(o.own>=o.tot&&o.tot?' full':'')+'" data-jr="'+o.r+'" style="--c:'+HEX[o.r]+'"><span>'+RAR[o.r].n+'</span><b>'+o.own+' / '+o.tot+'</b><em class="ctH"><i class="hic"></i> '+o.hn+'</em><i><i style="width:'+(o.tot?o.own/o.tot*100:0)+'%"></i></i></button>'}).join('')+'</div>'}
-function colFilt(){return '<div class="fl sorts cfl">'+[['all','Toutes'],['own','Possédées'],['miss','Manquantes'],['dup','Doublons'],['hol','<i class="hic"></i> Holo'],['mk','Sur le marché']].map(function(x){return '<button data-cf="'+x[0]+'"'+(colF===x[0]?' class="on"':'')+'>'+x[1]+'</button>'}).join('')+'</div>'}
+function catFilt(){var has={};CARDS.forEach(function(c,i){if(c&&c[0]!=='?'&&(!c[5]||S.col[i]))has[c[1]]=1});var L=[-1].concat(CATS.map(function(x,k){return k}).filter(function(k){return has[k]}));
+ return '<div class="fl sorts cfl ccat">'+L.map(function(k){return '<button data-cc="'+k+'"'+(colCat===k?' class="on"':'')+'>'+(k<0?'Toutes catégories':CATP[k]||CATS[k])+'</button>'}).join('')+'</div>'}
+function colFilt(){return catFilt()+'<div class="fl sorts cfl">'+[['all','Toutes'],['own','Possédées'],['miss','Manquantes'],['dup','Doublons'],['hol','<i class="hic"></i> Holo'],['mk','Sur le marché']].map(function(x){return '<button data-cf="'+x[0]+'"'+(colF===x[0]?' class="on"':'')+'>'+x[1]+'</button>'}).join('')+'</div>'}
 function rCol(){
  if(colSub==='mc'){rMyCard();return}
  if(colSub==='vit'){$('main').innerHTML=colNav()+vitH();bindColNav();[].forEach.call(document.querySelectorAll('[data-vs]'),function(b){b.onclick=function(){openVit(+b.dataset.vs)}});return}
@@ -1139,7 +1141,7 @@ var owned=0;CARDS.forEach(function(c,i){if(S.col[i])owned++});
  var any=false;
  for(var r=RAR.length-1;r>=0;r--){var items=[];CARDS.forEach(function(c,i){var n=S.col[i]||0;if(c[2]===r&&colKeep(c,i,n))items.push(i)});items.sort(function(a,b){return CARDS[a][0].localeCompare(CARDS[b][0],'fr',{sensitivity:'base',numeric:true})});
   if(!items.length)continue;any=true;
-  var tot=0,own=0,pul=0,hn=0;CARDS.forEach(function(c,i){if(c[2]===r){if(!c[5]||S.col[i])tot++;if(S.col[i])own++;if(HOL(i))hn++;pul+=Math.max(S.pulled[i]||0,S.col[i]||0)}});
+  var tot=0,own=0,pul=0,hn=0;CARDS.forEach(function(c,i){if(c[2]===r&&(colCat<0||c[1]===colCat)){if(!c[5]||S.col[i])tot++;if(S.col[i])own++;if(HOL(i))hn++;pul+=Math.max(S.pulled[i]||0,S.col[i]||0)}});
   h+='<div class="sec" id="sec'+r+'" style="--c:'+HEX[r]+'"><h3>'+RAR[r].n+' <span class="secn">'+own+' / '+tot+'</span> <span class="secn secp">'+pul+' obtenues</span> <span class="secn sech"><i class="hic"></i> '+hn+' / '+tot+'</span><i class="secbar"><i style="width:'+(tot?own/tot*100:0)+'%"></i></i></h3><div class="grid">'+items.map(function(i,k){var n=S.col[i];
    if(!n)return '<div class="item lock" data-zi="'+i+'" style="animation-delay:'+(k*.06)+'s">'+cardHTML(i)+'<div class="pst">Non obtenue</div></div>';
    if(qsMode){var mx=qsMax(i),q=Math.min(qsSel[i]||0,mx),la=q&&qsLast(i,q);return '<div class="item qsi'+(q?' qsel':'')+(la?' qsall':'')+'" data-qi="'+i+'">'+cardHTML(i,{count:DC(i),hs:HS(i)})+'<div class="qsc"><button class="btn sm" data-qm="'+i+'">−</button><b>'+q+' / '+mx+'</b><button class="btn sm" data-qp="'+i+'">+</button></div>'+(la?'<div class="qsw">Dernière copie</div>':'')+'</div>'}
@@ -1147,7 +1149,7 @@ var owned=0;CARDS.forEach(function(c,i){if(S.col[i])owned++});
  if(qsMode)h+='<div style="height:90px"></div>';
  if(!any)h+='<div class="panel center mut">'+'Ta collection est vide. Ouvre un pack !'+'</div>';
  $('main').innerHTML=colNav()+h;bindColNav();
- [].forEach.call(document.querySelectorAll('[data-cf]'),function(b){b.onclick=function(){colF=b.dataset.cf;quietRender()}});[].forEach.call(document.querySelectorAll('[data-jr]'),function(b){b.onclick=function(){var e=document.getElementById('sec'+b.dataset.jr);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}});
+ [].forEach.call(document.querySelectorAll('[data-cf]'),function(b){b.onclick=function(){colF=b.dataset.cf;quietRender()}});[].forEach.call(document.querySelectorAll('[data-cc]'),function(b){b.onclick=function(){colCat=+b.dataset.cc;quietRender()}});[].forEach.call(document.querySelectorAll('[data-jr]'),function(b){b.onclick=function(){var e=document.getElementById('sec'+b.dataset.jr);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}});
  [].forEach.call(document.querySelectorAll('.item[data-zi] .card'),function(c){c.style.cursor='zoom-in';c.onclick=function(){sfx('flip');openCardZoom(+c.parentNode.dataset.zi)}});
 
  $('sellall').onclick=function(){quickSellAll()};bindEx();
@@ -1156,16 +1158,17 @@ var owned=0;CARDS.forEach(function(c,i){if(S.col[i])owned++});
  if(qsMode)bindQs();
  if(!mkData&&!window.mkLoad){window.mkLoad=1;api('mlist').then(function(d){mkData=d;mkData.at=Date.now()-d.now;if(tab==='col')quietRender()}).catch(function(){})}
  [].forEach.call(document.querySelectorAll('[data-s]'),function(b){b.onclick=function(){var i=+b.dataset.s;var q=NRM(i)-(dupKeep(mkData)[i]||1);if(q>1)guardSell([[i,q]],function(){qsSel={};qsSel[i]=q;qsGo2()});else if(q>0)quickSellOne(i)}})}
+function vitHs(k,i){if(!Array.isArray(S.vith))return HS(i);return S.vith[k]&&HOL(i)?1:0}
 function openVit(k){closePick();var v=S.vitrine,taken={};v.forEach(function(x,q){if(x!=null&&q!==k)taken[x]=1});
- var items=[];CARDS.forEach(function(c,i){if(S.col[i]&&!taken[i])items.push(i)});
- items.sort(function(a,b){return CARDS[b][2]-CARDS[a][2]||CARDS[a][0].localeCompare(CARDS[b][0])});
+ var items=[];CARDS.forEach(function(c,i){if(S.col[i]&&!taken[i]){if(HOL(i))items.push([i,1]);if(NRM(i)>0)items.push([i,0])}});
+ items.sort(function(a,b){return b[1]-a[1]||CARDS[b[0]][2]-CARDS[a[0]][2]||CARDS[a[0]][0].localeCompare(CARDS[b[0]][0])});
  var h='<div class="pickbox"><div class="pickhd"><h3>Vitrine : carte '+(k+1)+'</h3><button class="btn sm" id="pkx">Fermer</button></div>'+
  (v[k]!=null?'<div style="margin:0 0 10px"><button class="btn sm gold" id="pkrm">Retirer '+CARDS[v[k]][0]+'</button></div>':'')+
- (items.length?'<div class="pgrid">'+items.map(function(i){return '<button class="pitem" data-pi="'+i+'">'+cardHTML(i,{hs:HS(i)})+'</button>'}).join('')+'</div>':'<p class="mut">Tu n’as encore aucune carte.</p>')+'</div>';
+ (items.length?'<p class="mut sm" style="margin:0 0 8px">Les cartes ✨ Holo que tu possèdes sont en premier.</p><div class="pgrid">'+items.map(function(x){return '<button class="pitem" data-pi="'+x[0]+'" data-ph="'+x[1]+'">'+cardHTML(x[0],{hs:x[1]})+(x[1]?'<div class="pst" style="color:#c58bff">✨ Holo</div>':'')+'</button>'}).join('')+'</div>':'<p class="mut">Tu n’as encore aucune carte.</p>')+'</div>';
  var d=document.createElement('div');d.id='pk';d.className='pickov';d.innerHTML=h;document.body.appendChild(d);
  d.onclick=function(e){if(e.target===d)closePick()};$('pkx').onclick=closePick;
  if($('pkrm'))$('pkrm').onclick=function(){S.vitrine[k]=null;save();closePick();render()};
- [].forEach.call(d.querySelectorAll('[data-pi]'),function(b){b.onclick=function(){S.vitrine[k]=+b.dataset.pi;save();sfx('flip');closePick();render()}})}
+ [].forEach.call(d.querySelectorAll('[data-pi]'),function(b){b.onclick=function(){if(!Array.isArray(S.vith))S.vith=S.vitrine.map(function(x){return x!=null&&HOL(x)?1:0});S.vitrine[k]=+b.dataset.pi;S.vith[k]=+b.dataset.ph||0;save();sfx('flip');closePick();render()}})}
 function shopH(){var dv=dupValue();
  var miss=function(pr){return S.money<pr?'Il te manque '+fmt(pr-S.money)+' '+CUR:''};
  var wcols=WH.filter(function(w){return w.p>0}),wacc=0,wtot=wcols.reduce(function(t,w){return t+w.p},0)||1,wgrad=wcols.map(function(w){var a=wacc/wtot*360;wacc+=w.p;return w.c+' '+a.toFixed(1)+'deg '+(wacc/wtot*360).toFixed(1)+'deg'}).join(',');
