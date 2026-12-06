@@ -174,7 +174,7 @@ function pageGuide(list) {
     '<h2 id="debuter">Bien débuter</h2>' +
     '<p>Pour jouer, il suffit de se connecter avec son compte Discord : pas de mot de passe à créer, pas d\'adresse e-mail à donner. Le site garde uniquement ton pseudo, ton avatar et ta progression. Dès ta première connexion, tu reçois <b>10 packs</b> pour lancer ta collection.</p>' +
     '<p>Ensuite, un <b>pack gratuit</b> s\'ajoute à ton stock toutes les heures, même quand tu n\'es pas connecté. Le stock a une limite : pense à revenir régulièrement pour ne pas perdre de packs. Le jeu fonctionne aussi bien sur ordinateur que sur téléphone, directement dans le navigateur, sans rien installer.</p>' +
-    '<p>Si un ami t\'a invité, une fenêtre te demande son code de parrainage à ta première connexion : en le mettant, tu lui fais gagner un pack Épique+.</p>' +
+    '<p>Si un ami t\'a invité, une fenêtre te demande son code de parrainage à ta première connexion : en le mettant, vous gagnez tous les deux un pack Épique+.</p>' +
 
     '<h2 id="packs">Les packs</h2>' +
     '<p>Un pack contient <b>5 cartes</b>. Chaque carte est tirée au hasard selon les chances de sa rareté, puis une carte précise est choisie parmi toutes celles de cette rareté. L\'ouverture se fait carte par carte, et les cartes les plus rares ont droit à leur propre animation.</p>' +
@@ -219,7 +219,7 @@ function pageGuide(list) {
     '<p>Les membres de la scène peuvent créer leur propre carte depuis l\'onglet « Ma carte » : photo, catégorie et description. Chaque proposition est relue par le jury avant d\'entrer dans le jeu lors d\'une prochaine mise à jour. C\'est comme ça que le catalogue grandit avec la communauté, et que chaque carte est validée par la personne qu\'elle représente.</p>' +
 
     '<h2 id="parrainage">Le parrainage</h2>' +
-    '<p>Ton code de parrainage se trouve dans les paramètres de ton compte. Quand un nouveau joueur le met à sa première connexion, tu reçois un <b>pack Épique+</b> dans tes packs en attente. Il n\'y a pas de limite : chaque ami invité te rapporte un pack. Les doubles comptes sont détectés et refusés.</p>' +
+    '<p>Ton code de parrainage se trouve dans les paramètres de ton compte. Quand un nouveau joueur le met à sa première connexion, vous recevez tous les deux un <b>pack Épique+</b> dans vos packs en attente. Il n\'y a pas de limite : chaque ami invité te rapporte un pack. Les doubles comptes sont détectés et refusés.</p>' +
 
     '<h2 id="conseils">Conseils pour progresser</h2><ul>' +
     '<li><b>Connecte-toi souvent</b> : le pack gratuit horaire est ta principale source de cartes, et le stock est limité.</li>' +

@@ -25,6 +25,7 @@ const call = (t, b, ip) => h(t, b, { ip: ip || '' });
   let r = await call('tokB', { action: 'refcode', code, dv: 'devB' }, '1.1.1.1');
   assert.strictEqual(r.status, 200, JSON.stringify(r.json));
   assert.strictEqual((await call('tokA', { action: 'me' }, '1.1.1.1')).json.state.wp[3], 1); ok('même connexion internet (frères) : accepté');
+  assert.strictEqual(r.json.state.wp[3], 1); ok('le filleul reçoit aussi un Pack Épique+');
 
   // même appareil, autre connexion : refusé
   await call('tokD', { action: 'me', dv: 'devA' }, '4.4.4.4');

@@ -22,9 +22,9 @@ module.exports = function fakeDb(cards, validCodes) {
     },
     async markActive(uid, day) { (this._act = this._act || new Set()).add(uid + '|' + day); },
     async activeByDay(fromDay) { const out = {}; [...(this._act || [])].forEach((k) => { const d = k.split('|')[1]; if (d >= fromDay) out[d] = (out[d] || 0) + 1; }); return out; },
-    async setIdentity(uid, customName, noAvatar) {
+    async setIdentity(uid, customName, noAvatar, avatar) {
       const p = profiles.get(uid); if (!p) return null;
-      Object.assign(p, { custom_name: customName || null, no_avatar: !!noAvatar, name: customName || p.d_name || p.name, avatar: noAvatar ? '' : (p.d_avatar || '') });
+      Object.assign(p, { custom_name: customName || null, no_avatar: !!noAvatar, name: customName || p.d_name || p.name, avatar: noAvatar ? '' : (avatar || p.d_avatar || '') }); if (avatar && !noAvatar) p.d_avatar = avatar;
       return { id: uid, name: p.name, avatar: p.avatar, custom: p.custom_name || '', noAvatar: p.no_avatar };
     },
     async nameTaken(name, uid) { return [...profiles.values()].some((q) => q.user_id !== uid && String(q.name).toLowerCase() === name.toLowerCase()); },

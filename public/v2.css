@@ -1570,7 +1570,7 @@ html.v2 .gsw .nb{position:absolute;top:-5px;right:-5px;min-width:17px;height:17p
 .casx .bt:disabled{filter:grayscale(1) brightness(.5);box-shadow:none;cursor:default}.casx .bt:not(:disabled):active{transform:translateY(4px)}
 .casx .pot{display:flex;flex-direction:column;align-items:center;margin-top:14px}.casx .pot span{font:700 10px Inter;letter-spacing:.12em;text-transform:uppercase;color:#ff8fb1}.casx .pot b{font:800 30px var(--fd);color:#7dffb8;text-shadow:0 0 12px #3ddc8488}.casx .pot .mut2{letter-spacing:0;text-transform:none;color:#c9a6b8;font-size:12px}
 @media(max-width:640px){.casx .bt{font-size:15px;padding:10px 3px}.casx .bt em{font-size:17px;padding:2px 6px}.casx .bt small{font-size:10px}.casx .howto li{font-size:12.5px}}
-@media(max-width:1000px){.casx .swrap{display:contents}.casx .swrap .cab{order:1}.casx #smsg{order:2}.casx #ctl{order:3}.casx #shist{order:4}.casx .sess{order:3}.casx .adsb{order:6}.casx .swrap .pt{order:5;width:min(100%,580px)}.casx .swrap .ptg{grid-template-columns:repeat(2,minmax(0,1fr))}.casx .swrap .pc.clv{grid-column:span 2}}
+@media(max-width:1000px){.casx .swrap{display:contents}.casx .swrap .cab{order:1}.casx #smsg{order:2}.casx #ctl{order:3}.casx #shist{order:4}.casx .sess{order:3}.casx .adsb{order:0}.casx .swrap .pt{order:5;width:min(100%,580px)}.casx .swrap .ptg{grid-template-columns:repeat(2,minmax(0,1fr))}.casx .swrap .pc.clv{grid-column:span 2}}
 @media(max-width:640px){.casx .cab{padding:30px 14px 26px}.casx .sreels{gap:5px;padding:5px}.casx .reel{height:150px}.casx .strip .card{height:130px}.casx .spinb{width:96px;height:96px;font-size:24px}.casx .ptg{grid-template-columns:repeat(2,minmax(0,1fr))}.casx .pc.clv{grid-column:span 2}.casx .chp{width:38px;height:38px;font-size:12.5px;border-width:2px}.casx .chips2{gap:5px}.casx .cabb{gap:8px}.casx .cash,.casx .addc{min-height:46px;font-size:14px}}.casx .strip .card{font-size:11px}.casx .hcs .card,.casx .hff .card{font-size:12px;width:100%}
 .casx{margin-top:6px}
 .casx .adsb:disabled{filter:grayscale(1);opacity:.6;box-shadow:none;cursor:default}
@@ -1629,7 +1629,7 @@ html.v2 .acrs{display:inline-flex;gap:3px;vertical-align:middle}html.v2 .acr{dis
 .casx .pc.clv .pco{margin-right:6px}
 .casx .pco-t{grid-column:1/-1;font:600 11px Inter;color:#ff8fb1;text-align:center;padding:4px 2px}
 .casx .pc.clv .pco~div b{font-size:13px;white-space:nowrap}.casx .pc.clv .pco~div{min-width:0}
-.casx .sess:empty,.casx .hist:empty{display:none}.casx .floor>.adsb{margin-top:-4px}
+.casx .sess:empty,.casx .hist:empty{display:none}.casx .floor>.adsb,.casx .hlx>.adsb{position:relative;z-index:2}
 .casx .bigw{background:none}.casx .bigw div{filter:drop-shadow(0 4px 14px #000c)}
 
 /* parrainage */
