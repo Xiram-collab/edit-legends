@@ -34,6 +34,7 @@ function catalog(cards) {
   cards.forEach((c, id) => {
     if (!c || c[5]) return;
     let s = slugify(c[0]);
+    if (seen[s]) s += '-' + slugify(CATS[c[1] | 0] || 'carte');
     if (seen[s]) s += '-' + id;
     seen[s] = 1;
     const rel = (C.RELEASES || []).filter((r) => pos >= r.from && (r.n == null || pos < r.from + r.n)).pop();

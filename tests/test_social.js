@@ -58,9 +58,10 @@ const myth = cards.findIndex((c) => c[2] === 5), com = cards.findIndex((c) => c[
   for (const [k, nm] of [[4, 'Warrior Test'], [5, 'Builder Test'], [6, 'Mappeur Test'], [7, 'Esport Test']]) { r = await call('tokC', { action: 'cardsubmit', name: nm, cat: k, rarity: 1 }); assert.strictEqual(r.status, 200); }
   ok('nouvelles catégories (Creative Warrior, Buildfighter, Mappeur, Esport) acceptées dans les propositions');
   r = await call('tokC', { action: 'cardsubmit', name: 'Nouveau Joueur', cat: 0, rarity: 1, descr: 'Un éditeur' }); assert.strictEqual(r.status, 200); ok('un joueur propose une carte');
-  r = await call('tokB', { action: 'cardsubmit', name: 'nouveau joueur', cat: 1, rarity: 1 }); assert.strictEqual(r.status, 400); ok('doublon de proposition refusé');
-  const exist = (await call('tokC', { action: 'me' })).json.cards[0][0];
-  r = await call('tokC', { action: 'cardsubmit', name: exist, cat: 0, rarity: 1 }); assert.strictEqual(r.status, 400); ok('carte déjà publiée refusée');
+  r = await call('tokB', { action: 'cardsubmit', name: 'nouveau joueur', cat: 0, rarity: 1 }); assert.strictEqual(r.status, 400); ok('doublon de proposition refusé');
+  const ex0 = (await call('tokC', { action: 'me' })).json.cards[0], exist = ex0[0];
+  r = await call('tokC', { action: 'cardsubmit', name: exist, cat: ex0[1], rarity: 1 }); assert.strictEqual(r.status, 400); ok('carte déjà publiée refusée (même catégorie)');
+  r = await call('tokC', { action: 'cardsubmit', name: exist, cat: ex0[1] === 0 ? 1 : 0, rarity: 1 }); assert.strictEqual(r.status, 200); ok('même nom dans une autre catégorie accepté');
   for (let k = 0; k < 29; k++) await call('tokC', { action: 'cardsubmit', name: 'Prop ' + k, cat: 0, rarity: 0 });
   r = await call('tokC', { action: 'cardsubmit', name: 'Prop trop', cat: 0, rarity: 0 }); assert.strictEqual(r.status, 400); ok('30 propositions en attente maximum');
   r = await call('tokC', { action: 'cardmine' }); assert.strictEqual(r.json.rows.length, 30);
