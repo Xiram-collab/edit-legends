@@ -48,6 +48,7 @@ const me = async (tok) => (await call(tok, { action: 'me' })).json;
   r = await call('tokB', { action: 'cascash' }); assert.strictEqual(r.status, 400); ok('pas d\'encaissement pendant les tours gratuits');
   r = await call('tokB', { action: 'casspin', b: 10 }); assert.strictEqual(r.status, 200); assert.strictEqual(r.json.bet, 50); assert.ok(r.json.wasFree); assert.ok(r.json.cred >= c0); ok('tour gratuit : joué à la mise gagnée, ne coûte rien');
   await call('tokB', { action: 'casspin', b: 10 });
+  db.saves.get('B').data.cas.free = 0;   // un tour gratuit peut en redonner (3 trèfles) : on les retire pour tester l'encaissement
   const cr = (await me('tokB')).state.cas.cred, mb = (await me('tokB')).state.money;
   r = await call('tokB', { action: 'cascash' }); assert.strictEqual(r.status, 200); assert.strictEqual(r.json.state.money, mb + cr); assert.strictEqual(r.json.state.cas.cred, 0); ok('encaisser : les crédits reviennent dans le porte-monnaie');
   // tricher en envoyant un faux résultat ne sert à rien
