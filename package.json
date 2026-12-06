@@ -4,6 +4,6 @@
   "private": true,
   "description": "Edit Legends - cartes a collectionner de la scene Fortnite edit",
   "engines": { "node": ">=18" },
-  "scripts": { "test": "node tests/test.js && node tests/test_social.js && node tests/test_times.js && node tests/test_market.js && node tests/test_coll.js && node tests/test_casino.js && node tests/test_ref.js && node tests/test_advent.js && node tests/test_luck.js && node tests/test_google.js && node tests/test_demo.js && node tests/test_vit.js" },
+  "scripts": { "test": "node tests/test.js && node tests/test_social.js && node tests/test_times.js && node tests/test_market.js && node tests/test_coll.js && node tests/test_casino.js && node tests/test_ref.js && node tests/test_advent.js && node tests/test_luck.js && node tests/test_google.js && node tests/test_demo.js && node tests/test_vit.js && node tests/test_comp.js" },
   "dependencies": { "@supabase/supabase-js": "2.45.4" }
 }
