@@ -88,5 +88,10 @@
       "source": "/sitemap.xml",
       "destination": "/api/pub?p=sitemap"
     }
-  ]
+  ],
+  "functions": {
+    "api/game.js": {
+      "maxDuration": 60
+    }
+  }
 }

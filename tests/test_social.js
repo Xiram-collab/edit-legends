@@ -292,6 +292,9 @@ const myth = cards.findIndex((c) => c[2] === 5), com = cards.findIndex((c) => c[
     r = await call('tokB', { action: 'acardwipe', id: wid }); assert.strictEqual(r.status, 403);
     r = await call('tokA', { action: 'acardwipe', id: wid }); assert.strictEqual(r.status, 200); assert.ok(r.json.holders >= 1);
     r = await call('tokB', { action: 'me' }); assert.ok(!(wid in r.json.state.col)); assert.ok(!(wid in r.json.state.pulled)); ok('carte effacée de la collection de tous les joueurs');
+    // filet de sécurité : une sauvegarde oubliée (ex. coupure pendant l'effacement) est nettoyée à son prochain chargement
+    const row = db.saves.get('B'); row.data.col[wid] = 2; row.data.pulled[wid] = 2;
+    r = await call('tokB', { action: 'me' }); assert.ok(!(wid in r.json.state.col)); ok('carte effacée : une sauvegarde oubliée est nettoyée à sa prochaine connexion');
   }
   // classements Jour / Semaine (heure de Paris)
   {
