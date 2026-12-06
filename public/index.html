@@ -784,11 +784,12 @@ function regen(){if(!S)return;var n=Date.now();if(S.stock>=MAXSTOCK){S.last=n;re
 /* Seules les préférences (équipe, tier list, son) sont envoyées. Argent, cartes et packs ne dépendent que du serveur. */
 function save(){if(!SESSION)return;clearTimeout(prefT);prefT=setTimeout(function(){var p={};PREFK.forEach(function(k){p[k]=S[k]});api('prefs',{prefs:p}).catch(function(){})},700)}
 /* nombre de cartes du catalogue : sans les cartes retirées (sauf celles que le joueur possède encore) */
-var RELS=[{v:'V3',lab:'1.3',from:114,n:60},{v:'V4',lab:'1.4',from:174,n:27,at:200},{v:'V5',lab:'1.5',from:201,at:202}],HPIN=['Macro'],HSKIP=['Lenain']; // remplacés par lib/config.js
+var RELS=[{v:'V3',lab:'1.3',fromId:115,toId:175},{v:'V4',lab:'1.4',fromId:176,toId:203},{v:'V5',lab:'1.5',fromId:204}],HPIN=['Macro'],HSKIP=['Lenain']; // remplacés par lib/config.js
 function visIds(){var A=[];CARDS.forEach(function(c,i){if(c&&c[0]!=='?'&&!c[5])A.push(i)});return A}
-function relAct(){var n=visIds().length;return RELS.filter(function(r){return !r.at||n>=r.at})}
+function inRel(r,i){return i>=(r.fromId||0)&&(r.toId==null||i<=r.toId)}
+function relAct(){var A=visIds();return RELS.filter(function(r){return A.some(function(i){return inRel(r,i)})})}
 function curRel(){var a=relAct();return a.length?a[a.length-1]:{v:'',n:0}}
-function newIds(){var r=curRel(),A=visIds(),f=r.from||0;return A.slice(f,r.n?f+r.n:A.length).reverse()}
+function newIds(){var r=curRel();if(!r.v)return [];return visIds().filter(function(i){return inRel(r,i)}).reverse()}
 function homeTop(NW){var lc=function(i){return String(CARDS[i][0]).toLowerCase()},sk=HSKIP.map(function(x){return x.toLowerCase()}),out=[];
  HPIN.forEach(function(nm){var l=nm.toLowerCase();for(var i=CARDS.length-1;i>=0;i--){var c=CARDS[i];if(c&&!c[5]&&lc(i)===l){out.push(i);break}}});
  NW.slice().sort(function(a,b){return CARDS[b][2]-CARDS[a][2]||a-b}).forEach(function(i){if(out.length<3&&out.indexOf(i)<0&&sk.indexOf(lc(i))<0)out.push(i)});return out}

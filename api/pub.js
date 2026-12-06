@@ -37,7 +37,7 @@ function catalog(cards) {
     if (seen[s]) s += '-' + slugify(CATS[c[1] | 0] || 'carte');
     if (seen[s]) s += '-' + id;
     seen[s] = 1;
-    const rel = (C.RELEASES || []).filter((r) => pos >= r.from && (r.n == null || pos < r.from + r.n)).pop();
+    const rel = (C.RELEASES || []).filter((r) => id >= (r.fromId || 0) && (r.toId == null || id <= r.toId)).pop();
     out.push({ id, name: c[0], cat: c[1] | 0, r: c[2] | 0, descr: c[3] || '', img: imgSrc(c[4]), slug: s, ver: rel ? rel.lab : null });
     pos++;
   });
