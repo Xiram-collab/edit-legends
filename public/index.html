@@ -119,7 +119,7 @@ html.tuto-on,html.tuto-on body{overflow:hidden!important;overscroll-behavior:non
 #tuto .tstage{min-height:300px;margin:12px 0;padding:14px;border-radius:16px;background:radial-gradient(ellipse at 50% 0,#3a1466,#0d0618 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
 .tdots{display:flex;gap:5px}.tdots i{flex:1;height:4px;border-radius:3px;background:#ffffff22}.tdots i.ok{background:#ff3d8188}.tdots i.on{background:#ff3d81}
 .tbtn{display:flex;align-items:center;justify-content:space-between;gap:8px}.tsim{text-align:center;color:#ffb020!important;margin:6px 0 0}
-.tcd{width:84px}.trow{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.trow.sm .tcd{width:64px}.trow .tcd .card{font-size:.62em}
+.tcd{width:96px}.trow{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.tgrid{display:grid;grid-template-columns:repeat(4,104px);gap:12px 10px;justify-content:center}.tgrid .tcd{width:104px}.tlab{display:block;margin-top:6px;font:800 12px var(--fd,inherit);text-transform:uppercase;letter-spacing:.04em}.tpick{display:flex;flex-direction:column;align-items:center}
 .tpack{width:130px;aspect-ratio:5/7;border-radius:14px;border:3px solid #ff3d81;background:linear-gradient(160deg,#3a1466,#120822);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;cursor:pointer;box-shadow:0 0 30px #ff3d8188;animation:tbob 1.6s ease-in-out infinite}
 .tpack .bl{width:70%;height:auto}.tpack b{font:800 18px var(--fd,inherit);letter-spacing:.1em}.tpack small{opacity:.7}
 .tpack.shake{animation:tshake .12s linear infinite}
@@ -138,7 +138,7 @@ html.tuto-on,html.tuto-on body{overflow:hidden!important;overscroll-behavior:non
 .btn.pulse{animation:tpulse 1.1s ease-in-out infinite}
 @keyframes tupop{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}@keyframes tbob{50%{transform:translateY(-8px) rotate(-2deg)}}@keyframes tshake{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
 @keyframes tflip{from{transform:rotateY(90deg) scale(.8);opacity:0}to{transform:none;opacity:1}}@keyframes tpulse{50%{box-shadow:0 0 0 6px #ffb02044,0 0 24px #ffb020aa}}
-@media(max-width:520px){.tcd{width:58px}.trow.sm .tcd{width:44px}.tmk .tcd{width:90px}#tuto .tstage{min-height:260px;padding:10px}}
+@media(max-width:520px){.tcd{width:84px}.tgrid{grid-template-columns:repeat(3,92px)}.tgrid .tcd{width:92px}.tmk .tcd{width:96px}#tuto .tstage{min-height:260px;padding:10px}}
 .dbtn.lconn{font-size:18px!important;padding:14px 30px!important;letter-spacing:.04em}#pk.lpk{z-index:80}.lpick{max-width:420px}.lpick .dbtn{display:flex;width:100%;justify-content:center;gap:10px;margin:10px 0 0!important}.lpick p{margin:14px 0 0;text-align:center}
 .dbtn.lgoogle,.dbtn.lp-big.lgoogle{background:#fff!important;color:#1f1f1f!important;border:1px solid #dadce0!important;box-shadow:0 4px 14px #0004!important;margin-left:8px}.dbtn.lgoogle:hover{background:#f1f3f4!important}@media(max-width:760px){.dbtn.lgoogle{margin-left:0;margin-top:8px}}
 </style>
@@ -1205,7 +1205,11 @@ IC.team='<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0112 0v1"/><circle
 IC.tier='<path d="M4 6h3M4 12h3M4 18h3"/><rect x="10" y="4" width="10" height="4" rx="1"/><rect x="10" y="10" width="7" height="4" rx="1"/><rect x="10" y="16" width="9" height="4" rx="1"/>';
 var PL=['GB','DEF','DEF','DEF','DEF','MIL','MIL','MIL','MIL','ATT','ATT'],PN=['Gardien','Défenseur','Défenseur','Défenseur','Défenseur','Milieu','Milieu','Milieu','Milieu','Attaquant','Attaquant'];
 var pkF=-1,tsel=null,tcat=0;
-document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('#simnew');if(t)refAsk(true)});
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('#simnew');if(t)refAsk(true);if(e.target&&e.target.closest&&e.target.closest('#cimp'))cardImport()});
+function cardImport(){var i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=function(){var f=i.files&&i.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var L;try{L=JSON.parse(r.result)}catch(e){return toast('Fichier invalide')}if(!Array.isArray(L)||!L.length)return toast('Fichier vide');
+ var m=$('cimpm'),okN=0,bad=[],k=0,b=$('cimp');if(b)b.disabled=true;
+ var next=function(){if(k>=L.length){if(m)m.innerHTML='✅ <b>'+okN+'</b> carte'+(okN>1?'s':'')+' envoyée'+(okN>1?'s':'')+' au jury'+(bad.length?' · ⚠️ '+bad.length+' refusée'+(bad.length>1?'s':'')+' : '+bad.map(esc).join(', '):'');if(b)b.disabled=false;toast(okN+' cartes ajoutées au jury');return}
+  var c=L[k++];if(m)m.textContent='Envoi '+k+' / '+L.length+' : '+(c.name||'');api('acardnew',{name:c.name,cat:+c.cat,rarity:+c.rarity,descr:c.descr||'',image:c.image}).then(function(){okN++}).catch(function(e){bad.push((c.name||'?')+' ('+e.message+')')}).then(next)};next()};r.readAsText(f)};i.click()}
 function closePick(){var p=$('pk');if(p)p.remove()}
 function openPick(k){closePick();
  var t=S.team,taken={};t.forEach(function(v,q){if(v!=null&&q!==k)taken[v]=1});['coach'].forEach(function(x){if(S.extra&&S.extra[x]!=null)taken[S.extra[x]]=1});
@@ -2043,7 +2047,7 @@ function adCardsPanel(){
   var ed=cardEdit!=null?CARDS[cardEdit]:null;if(cardEdit!=null&&!ed)cardEdit=null;
   var opt=function(list,sel){return list.map(function(x,i){return '<option value="'+i+'"'+(i===sel?' selected':'')+'>'+esc(x)+'</option>'}).join('')};
   var rn=RAR.map(function(r){return r.n}),cnt=RAR.map(function(r,i){return CARDS.filter(function(c){return c&&c[2]===i}).length});
-  var h='<div class="panel"><h3>'+TOT()+' cartes publiées</h3><p class="mut sm" style="margin:0">'+RAR.map(function(r,i){return r.n+' <b>'+cnt[i]+'</b>'}).join(' · ')+'</p><p class="mut sm">Une carte publiée apparaît tout de suite dans les packs de tout le monde et les compteurs s\'adaptent (ex. Légendaire 0/'+(cnt[4]+1)+'). Une carte privée reste ici, en attente du vote du jury.</p></div>';
+  var h='<div class="panel"><h3>'+TOT()+' cartes publiées</h3><p class="mut sm" style="margin:0">'+RAR.map(function(r,i){return r.n+' <b>'+cnt[i]+'</b>'}).join(' · ')+'</p><p class="mut sm">Une carte publiée apparaît tout de suite dans les packs de tout le monde et les compteurs s\'adaptent (ex. Légendaire 0/'+(cnt[4]+1)+'). Une carte privée reste ici, en attente du vote du jury.</p>'+(ed?'':'<div class="bar" style="margin-top:8px"><button class="btn sm gold" id="cimp">📦 Importer un lot (.json)</button><span class="mut sm" id="cimpm"></span></div>')+'</div>';
   h+='<div class="panel">'+(ed?'<div class="bar" style="margin:0 0 8px"><button class="btn sm" id="cno2">← Retour</button></div>':'')+'<h3>'+(ed?'Modifier « '+esc(ed[0])+' »':'Créer une carte')+'</h3><div class="cform">'+
    '<label>Nom<input class="inp" id="cn" maxlength="40" value="'+(ed?esc(ed[0]):'')+'" placeholder="Pseudo de l\'éditeur"></label>'+
    '<div class="two"><label>Catégorie<select class="inp" id="cc">'+opt(CATS,ed?ed[1]:0)+'</select></label><label>Rareté<select class="inp" id="cr">'+opt(rn,ed?ed[2]:0)+'</select></label></div>'+(ed?'<p class="mut sm" style="margin:0">Changer la rareté modifie le score des joueurs qui possèdent la carte, à leur prochaine action.</p>':'')+
@@ -2648,14 +2652,18 @@ function tCard(i,o){return '<div class="tcd">'+cardHTML(i,o)+'</div>'}
 function tSnd(k){try{sfx(k)}catch(e){}}
 function tCount(el,from,to,ms){var t0=Date.now();var f=function(){var k=Math.min(1,(Date.now()-t0)/ms);el.textContent=fmt(Math.round(from+(to-from)*k));if(k<1)requestAnimationFrame(f)};f()}
 var TUTO=[
- {t:'🎁 Ouvre ton premier pack',h:'Touche le pack pour l\'ouvrir !',run:function(st,ok){
-  st.innerHTML='<button class="tpack" id="tpk">'+LOGO+'<b>PACK</b><small>5 cartes</small></button><div class="trow" id="trv"></div><p class="tnote" id="tnt"></p>';
-  $('tpk').onclick=function(){var b=this;if(b.dataset.o)return;b.dataset.o=1;tSnd('tear');b.classList.add('shake');
-   setTimeout(function(){b.style.display='none';var rs=[0,1,0,2,4],row=$('trv');rs.forEach(function(r,k){setTimeout(function(){row.insertAdjacentHTML('beforeend','<div class="tflip">'+tCard(tPick(r),{isNew:true})+'</div>');tSnd(r>=4?'rar':'flip');if(k===rs.length-1){$('tnt').innerHTML='Bravo ! Une <b>Légendaire</b> 🔥 Sur le vrai site, tu reçois <b>1 pack gratuit par heure</b> (jusqu\'à 10 en réserve).';ok()}},k*380)})},700)}}},
+ {t:'🎁 Ouvre ton premier pack',h:'Touche le pack pour l\'ouvrir, puis touche chaque carte pour la retourner !',run:function(st,ok){
+  st.innerHTML='<button class="tpack" id="tpk">'+LOGO+'<b>PACK</b><small>5 cartes</small></button><p class="tnote" id="tnt">C\'est exactement comme sur le vrai site.</p>';
+  $('tpk').onclick=function(){var T=$('tuto'),ov=$('ov');if(!T||!ov)return;T.style.display='none';tSnd('click');
+   var list=[tPick(0),tPick(1),tPick(0),tPick(2),tPick(4)];ov.hidden=false;ov.className='over';ov.innerHTML=packHTML(false,'Touche le pack pour l\'ouvrir');
+   var it={clicked:false,t0:0};ov.onclick=function(){if(it.clicked)return;it.clicked=true;it.t0=Date.now();packRumble()};
+   reveal(list,{},it,[0,0,0,0,0]);
+   var w=setInterval(function(){if(!ov.hidden)return;clearInterval(w);var T2=$('tuto');if(!T2)return;T2.style.display='';
+    st.innerHTML='<div class="trow">'+list.map(function(i){return tCard(i,{isNew:true})}).join('')+'</div><p class="tnote">Bravo, une <b>Légendaire</b> 🔥 Sur le vrai site, tu reçois <b>1 pack gratuit par heure</b> (jusqu\'à 10 en réserve).</p>';ok()},300)}}},
  {t:'⭐ Les raretés',h:'Touche les cartes pour voir leur rareté.',run:function(st,ok){
-  var n=0,h='';for(var r=0;r<6;r++)h+='<button class="tpick" data-r="'+r+'">'+tCard(tPick(r))+'</button>';
-  h+='<button class="tpick" data-r="h">'+tCard(tPick(3),{hs:2})+'</button>';
-  st.innerHTML='<div class="trow sm">'+h+'</div><p class="tnote" id="tnt">De la plus courante à la plus rare.</p>';
+  var n=0,h='';for(var r=0;r<6;r++)h+='<button class="tpick" data-r="'+r+'">'+tCard(tPick(r))+'<span class="tlab" style="color:'+RAR[r].c+'">'+RAR[r].n+'</span></button>';
+  h+='<button class="tpick" data-r="h">'+tCard(tPick(3),{hs:2})+'<span class="tlab" style="color:#c58bff">✨ Holo</span></button>';
+  st.innerHTML='<div class="tgrid">'+h+'</div><p class="tnote" id="tnt">De la plus courante à la plus rare.</p>';
   [].forEach.call(st.querySelectorAll('[data-r]'),function(b){b.onclick=function(){var r=b.dataset.r;tSnd('click');b.classList.add('on');
    $('tnt').innerHTML=r==='h'?'<b>✨ Holo</b> : une version brillante d\'une carte, très rare et plus chère.':'<b style="color:'+RAR[r].c+'">'+RAR[r].n+'</b> : environ '+String(RAR[r].p).replace('.',',')+' % des cartes.';if(++n===2)ok()}})}},
  {t:'💰 Revends tes doublons',h:'Tu as cette carte en 3 exemplaires : revends les doublons !',run:function(st,ok){
