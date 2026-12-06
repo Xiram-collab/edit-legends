@@ -112,12 +112,33 @@ body.noel .card::after{height:6px}
 .refid{margin:4px 0 14px;display:flex;flex-direction:column;gap:6px}.refid h3,.refh3{margin:6px 0 4px;font-size:15px}.refid label{margin-top:4px;text-align:left}#tuto p b{font:inherit;font-weight:800;text-transform:none;letter-spacing:0;color:#fff}
 .avg{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px}.avc{aspect-ratio:1;border-radius:50%;padding:0;border:3px solid transparent;background:#ffffff14;cursor:pointer;overflow:hidden;transition:transform .15s}.avc img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}.avc:hover{transform:scale(1.08)}.avc.on{border-color:#ffb020;box-shadow:0 0 14px #ffb02099}
 .refgo{width:100%;margin-top:6px}.reftx.okc{color:#7dffb8}.avup{display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px dashed #ffffff55!important;color:#fff}.avup span{font-size:18px;line-height:1}.avup small{font-size:8px;font-weight:700;margin-top:2px}
-html.tuto-on,html.tuto-on body{overflow:hidden!important;overscroll-behavior:none;touch-action:none}html.tuto-on #tuto .tcard{touch-action:manipulation}#tuto{position:fixed;left:0;right:0;bottom:0;z-index:9000;display:flex;justify-content:center;padding:14px;pointer-events:none;background:linear-gradient(transparent,#000c 45%)}
-#tuto .tcard{pointer-events:auto;width:min(520px,100%);background:linear-gradient(180deg,#24113d,#140a24);border:1px solid #ff3d8166;border-radius:18px;padding:16px 18px;box-shadow:0 10px 40px #000a,0 0 30px #ff3d8133;animation:tupop .25s ease}
-#tuto h3{margin:8px 0 6px;font-size:19px}#tuto p{margin:0 0 12px;line-height:1.45;color:#e6e0f0}
+html.tuto-on,html.tuto-on body{overflow:hidden!important;overscroll-behavior:none;touch-action:none}html.tuto-on #tuto{touch-action:manipulation}#tuto{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:12px;background:#05030fd9;backdrop-filter:blur(4px)}
+#tuto .tbox{width:min(600px,100%);max-height:100%;overflow:auto;background:linear-gradient(180deg,#24113d,#140a24);border:1px solid #ff3d8166;border-radius:20px;padding:16px 18px;box-shadow:0 10px 40px #000a,0 0 30px #ff3d8133;animation:tupop .25s ease}
+#tuto .thd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}#tuto h3{margin:0;font-size:20px}
+#tuto .thint{margin:8px 0 0;color:#ffd27a;font-weight:700}#tuto .tnote{margin:12px 0 0;min-height:2.6em;line-height:1.45;color:#e6e0f0;text-align:center}#tuto .tnote b{font:inherit;font-weight:800;text-transform:none;letter-spacing:0}
+#tuto .tstage{min-height:300px;margin:12px 0;padding:14px;border-radius:16px;background:radial-gradient(ellipse at 50% 0,#3a1466,#0d0618 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
 .tdots{display:flex;gap:5px}.tdots i{flex:1;height:4px;border-radius:3px;background:#ffffff22}.tdots i.ok{background:#ff3d8188}.tdots i.on{background:#ff3d81}
-.tbtn{display:flex;align-items:center;justify-content:space-between;gap:8px}
-@keyframes tupop{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+.tbtn{display:flex;align-items:center;justify-content:space-between;gap:8px}.tsim{text-align:center;color:#ffb020!important;margin:6px 0 0}
+.tcd{width:84px}.trow{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.trow.sm .tcd{width:64px}.trow .tcd .card{font-size:.62em}
+.tpack{width:130px;aspect-ratio:5/7;border-radius:14px;border:3px solid #ff3d81;background:linear-gradient(160deg,#3a1466,#120822);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;cursor:pointer;box-shadow:0 0 30px #ff3d8188;animation:tbob 1.6s ease-in-out infinite}
+.tpack .bl{width:70%;height:auto}.tpack b{font:800 18px var(--fd,inherit);letter-spacing:.1em}.tpack small{opacity:.7}
+.tpack.shake{animation:tshake .12s linear infinite}
+.tflip{animation:tflip .45s ease both}.tpick{background:none;border:0;padding:0;cursor:pointer;transition:transform .15s}.tpick:hover,.tpick.on{transform:translateY(-6px)}
+.tcoins{font:800 18px var(--fd,inherit);background:#0008;border:1px solid #ffc83d55;border-radius:999px;padding:6px 16px;color:#ffc83d}
+.tmk{display:flex;align-items:center;gap:16px}.tmk .tcd{width:110px}.tpr{font:800 22px var(--fd,inherit);color:#ffc83d;margin:4px 0 10px}
+.tmis{display:flex;align-items:center;gap:14px;width:100%;max-width:420px;background:#0006;border:1px solid #ffffff22;border-radius:14px;padding:14px}.tmis>div{flex:1}
+.tbar{height:10px;border-radius:6px;background:#ffffff1a;overflow:hidden;margin:8px 0 4px}.tbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff3d81,#ffb020);transition:width .25s}
+.trks{width:100%;max-width:360px;display:flex;flex-direction:column;gap:6px}.trk{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;background:#0006;animation:tflip .35s ease both}.trk span{flex:1}.trk em{font-style:normal;color:#ffc83d;font-weight:700}.trk.me{background:linear-gradient(90deg,#ff3d8155,#7a2fd155);border:1px solid #ff3d81}
+.tcode{display:flex;gap:8px}.tcode .inp{width:140px;text-align:center;letter-spacing:.15em;font-weight:800}
+.twh{width:170px;height:170px;border-radius:50%;position:relative;border:4px solid #fff3;background:conic-gradient(#ff3d81 0 45deg,#3b9cff 0 90deg,#ffb020 0 135deg,#7dffb8 0 180deg,#b45cff 0 225deg,#27e0ff 0 270deg,#ff6a00 0 315deg,#ffd54a 0 360deg)}
+.twh:after{content:'';position:absolute;top:-14px;left:50%;transform:translateX(-50%);border:10px solid transparent;border-top:16px solid #fff}
+.twh.go{transition:transform 2.5s cubic-bezier(.15,.8,.2,1);transform:rotate(1462deg)}
+.tslot{display:flex;gap:8px;padding:12px;border-radius:16px;background:#0008;border:2px solid #ffb02088}.trl{width:70px;height:80px;border-radius:10px;background:#fff;display:grid;place-items:center;font-size:40px}
+.tend{display:flex;flex-direction:column;gap:12px;max-width:440px;line-height:1.45}.tend b{font:inherit;font-weight:800;text-transform:none;letter-spacing:0}
+.btn.pulse{animation:tpulse 1.1s ease-in-out infinite}
+@keyframes tupop{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}@keyframes tbob{50%{transform:translateY(-8px) rotate(-2deg)}}@keyframes tshake{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+@keyframes tflip{from{transform:rotateY(90deg) scale(.8);opacity:0}to{transform:none;opacity:1}}@keyframes tpulse{50%{box-shadow:0 0 0 6px #ffb02044,0 0 24px #ffb020aa}}
+@media(max-width:520px){.tcd{width:58px}.trow.sm .tcd{width:44px}.tmk .tcd{width:90px}#tuto .tstage{min-height:260px;padding:10px}}
 .dbtn.lconn{font-size:18px!important;padding:14px 30px!important;letter-spacing:.04em}#pk.lpk{z-index:80}.lpick{max-width:420px}.lpick .dbtn{display:flex;width:100%;justify-content:center;gap:10px;margin:10px 0 0!important}.lpick p{margin:14px 0 0;text-align:center}
 .dbtn.lgoogle,.dbtn.lp-big.lgoogle{background:#fff!important;color:#1f1f1f!important;border:1px solid #dadce0!important;box-shadow:0 4px 14px #0004!important;margin-left:8px}.dbtn.lgoogle:hover{background:#f1f3f4!important}@media(max-width:760px){.dbtn.lgoogle{margin-left:0;margin-top:8px}}
 </style>
@@ -2621,30 +2642,60 @@ function refAsk(sim){closePick();var d=document.createElement('div');d.id='pk';d
   if(sim)return code();
   $('rfok').disabled=true;api('setident',av.indexOf('data:')===0?{name:n,avData:av}:{name:n,av:own&&av===own?'':av}).then(function(r){if(r.profile){PROFILE=Object.assign(PROFILE||{},r.profile)}return code()}).catch(function(e){$('rfok').disabled=false;msg(e.message)})};
  $('rfok').onclick=go;$('rfc').onkeydown=function(e){if(e.key==='Enter')go()};setTimeout(function(){try{(isG?$('rfn'):$('rfc')).focus()}catch(e){}},50)}
-/* ----- didacticiel : quelques étapes pour découvrir le site ----- */
+/* ----- didacticiel interactif : une fausse partie pour tout essayer (rien n'est enregistré) ----- */
+function tPick(r){var l=[];CARDS.forEach(function(c,i){if(c&&c[2]===r&&c[0]!=='?')l.push(i)});return l.length?l[Math.floor(Math.random()*l.length)]:0}
+function tCard(i,o){return '<div class="tcd">'+cardHTML(i,o)+'</div>'}
+function tSnd(k){try{sfx(k)}catch(e){}}
+function tCount(el,from,to,ms){var t0=Date.now();var f=function(){var k=Math.min(1,(Date.now()-t0)/ms);el.textContent=fmt(Math.round(from+(to-from)*k));if(k<1)requestAnimationFrame(f)};f()}
 var TUTO=[
- ['home','🎁 Tes packs gratuits','Tu reçois <b>1 pack gratuit par heure</b> (la barre « Prochain pack dans » montre le temps restant) et tu commences avec 10 packs. Touche <b>Ouvrir un pack</b> pour découvrir tes cartes.'],
- ['home','⭐ Les raretés','Chaque carte a une rareté : <b>Commun</b>, <b>Rare</b>, <b>Épique</b>, <b>Légendaire</b> et <b>Mythique</b>. Certaines sortent en <b>✨ Holo</b>, encore plus rares. Les packs en attente (Rare+, Épique+…) s\'ouvrent aussi depuis l\'accueil.'],
- ['col','📚 Ta collection','Toutes tes cartes sont ici. Touche une carte pour voir sa fiche, <b>vendre tes doublons</b> contre des Coins ou la mettre au marché.'],
- ['mk','🛒 Le marché','Achète les cartes des autres joueurs avec tes Coins, ou vends les tiennes au prix que tu veux.'],
- ['miss','🎯 Les missions','Termine des objectifs pour gagner des <b>packs</b>, des <b>Coins</b> et des <b>titres</b>.'],
- ['rank','🏆 Le classement','Ta collection te donne des points. Le <b>top 20</b> est récompensé chaque lundi à minuit.'],
- ['com','👥 La communauté','Ajoute des amis, compose ton <b>équipe de 11</b>, fais ta <b>tier list</b> et propose de nouvelles cartes.'],
- ['code','🗺️ La map Fortnite','Termine la map Edit Legends dans Fortnite et entre ton <b>code de fin</b> ici pour tourner la roue et gagner des cadeaux.'],
- ['slot','🎰 Le casino','Tente ta chance à la machine à sous ou au Plus ou moins. Tu peux aussi <b>regarder des pubs</b> pour gagner des Coins.'],
- ['home','🚀 À toi de jouer !','Ton <b>code de parrainage</b> est dans 👤 Paramètres du compte : chaque ami invité vous rapporte un Pack Épique+ à tous les deux. Rejoins aussi le Discord pour les nouveautés !']];
+ {t:'🎁 Ouvre ton premier pack',h:'Touche le pack pour l\'ouvrir !',run:function(st,ok){
+  st.innerHTML='<button class="tpack" id="tpk">'+LOGO+'<b>PACK</b><small>5 cartes</small></button><div class="trow" id="trv"></div><p class="tnote" id="tnt"></p>';
+  $('tpk').onclick=function(){var b=this;if(b.dataset.o)return;b.dataset.o=1;tSnd('tear');b.classList.add('shake');
+   setTimeout(function(){b.style.display='none';var rs=[0,1,0,2,4],row=$('trv');rs.forEach(function(r,k){setTimeout(function(){row.insertAdjacentHTML('beforeend','<div class="tflip">'+tCard(tPick(r),{isNew:true})+'</div>');tSnd(r>=4?'rar':'flip');if(k===rs.length-1){$('tnt').innerHTML='Bravo ! Une <b>Légendaire</b> 🔥 Sur le vrai site, tu reçois <b>1 pack gratuit par heure</b> (jusqu\'à 10 en réserve).';ok()}},k*380)})},700)}}},
+ {t:'⭐ Les raretés',h:'Touche les cartes pour voir leur rareté.',run:function(st,ok){
+  var n=0,h='';for(var r=0;r<6;r++)h+='<button class="tpick" data-r="'+r+'">'+tCard(tPick(r))+'</button>';
+  h+='<button class="tpick" data-r="h">'+tCard(tPick(3),{hs:2})+'</button>';
+  st.innerHTML='<div class="trow sm">'+h+'</div><p class="tnote" id="tnt">De la plus courante à la plus rare.</p>';
+  [].forEach.call(st.querySelectorAll('[data-r]'),function(b){b.onclick=function(){var r=b.dataset.r;tSnd('click');b.classList.add('on');
+   $('tnt').innerHTML=r==='h'?'<b>✨ Holo</b> : une version brillante d\'une carte, très rare et plus chère.':'<b style="color:'+RAR[r].c+'">'+RAR[r].n+'</b> : environ '+String(RAR[r].p).replace('.',',')+' % des cartes.';if(++n===2)ok()}})}},
+ {t:'💰 Revends tes doublons',h:'Tu as cette carte en 3 exemplaires : revends les doublons !',run:function(st,ok){
+  var i=tPick(2),v=RAR[2].v*2;
+  st.innerHTML='<div class="tcoins">🪙 <b id="tco">0</b> Coins</div><div class="trow"><div id="tdc">'+tCard(i,{count:3})+'</div></div><button class="btn gold" id="tsell">Revendre les doublons · +'+fmt(v)+' Coins</button><p class="tnote" id="tnt"></p>';
+  $('tsell').onclick=function(){this.disabled=true;tSnd('coin');$('tdc').innerHTML=tCard(i);tCount($('tco'),0,v,700);$('tnt').innerHTML='Tu gardes toujours 1 exemplaire. Les Coins servent à acheter des packs et des cartes.';ok()}}},
+ {t:'🛒 Le marché',h:'Achète la carte d\'un autre joueur.',run:function(st,ok){
+  var i=tPick(4),p=800;
+  st.innerHTML='<div class="tcoins">🪙 <b id="tco">1 000</b> Coins</div><div class="tmk">'+tCard(i)+'<div><div class="mut sm">Vendue par <b>Kaizo</b></div><div class="tpr">'+fmt(p)+' Coins</div><button class="btn gold" id="tbuy">Acheter</button></div></div><p class="tnote" id="tnt"></p>';
+  $('tbuy').onclick=function(){this.disabled=true;this.textContent='✓ Achetée';tSnd('buy');tCount($('tco'),1000,1000-p,600);$('tnt').innerHTML='La carte est dans ta collection ! Toi aussi, tu peux mettre tes cartes en vente au prix que tu veux.';ok()}}},
+ {t:'🎯 Les missions',h:'Ta mission est terminée : récupère la récompense !',run:function(st,ok){
+  st.innerHTML='<div class="tmis"><div><b>Ouvre 5 packs</b><div class="tbar"><i id="tbr"></i></div><span class="mut sm" id="tbn">0 / 5</span></div><button class="btn gold" id="tcl" disabled>Récupérer</button></div><p class="tnote" id="tnt"></p>';
+  var k=0,t=setInterval(function(){k++;var e=$('tbr');if(!e)return clearInterval(t);e.style.width=(k*20)+'%';$('tbn').textContent=k+' / 5';if(k>=5){clearInterval(t);$('tcl').disabled=false;$('tcl').classList.add('pulse')}},280);
+  $('tcl').onclick=function(){this.disabled=true;this.textContent='✓ +1 Pack Rare+';tSnd('rar');$('tnt').innerHTML='Les missions donnent des <b>packs</b>, des <b>Coins</b> et des <b>titres</b>. Il y en a des nouvelles chaque semaine.';ok()}}},
+ {t:'🏆 Le classement',h:'Ajoute une Mythique à ta collection et regarde ton rang !',run:function(st,ok){
+  var P=[['Kaizo',5200],['Nexo',4100],['Lumi',3650],['Toi',2900],['Rayz',2400]];
+  var draw=function(me){P[3][1]=me;var s=P.slice().sort(function(a,b){return b[1]-a[1]});return s.map(function(p,k){return '<div class="trk'+(p[0]==='Toi'?' me':'')+'"><b>#'+(k+1)+'</b><span>'+p[0]+'</span><em>'+fmt(p[1])+' pts</em></div>'}).join('')};
+  st.innerHTML='<div class="trks" id="trk">'+draw(2900)+'</div><button class="btn gold" id="tmy">+ Carte Mythique</button><p class="tnote" id="tnt"></p>';
+  $('tmy').onclick=function(){this.disabled=true;tSnd('rise');$('trk').innerHTML=draw(4600);$('tnt').innerHTML='Te voilà <b>2e</b> ! Plus tes cartes sont rares, plus tu as de points. Le <b>top 20</b> gagne des récompenses chaque lundi.';ok()}}},
+ {t:'🗺️ Le code de la map',h:'Tu as fini la map Fortnite : entre ton code et tourne la roue !',run:function(st,ok){
+  st.innerHTML='<div class="tcode"><input class="inp" value="K7Q-2MX" readonly><button class="btn gold" id="tcv">Valider</button></div><div class="twh" id="twh"><i></i></div><p class="tnote" id="tnt"></p>';
+  $('tcv').onclick=function(){this.disabled=true;var w=$('twh');w.classList.add('go');tSnd('beat');setTimeout(function(){tSnd('rar');$('tnt').innerHTML='Gagné : <b>Pack Épique+</b> 🎉 Termine la map Edit Legends dans Fortnite pour avoir ton code.';ok()},2600)}}},
+ {t:'🎰 Le casino',h:'Fais tourner la machine à sous !',run:function(st,ok){
+  var sy=['💎','⚡','👑','🔥','⭐'];
+  st.innerHTML='<div class="tslot"><div class="trl" id="tr0">⭐</div><div class="trl" id="tr1">🔥</div><div class="trl" id="tr2">💎</div></div><button class="btn gold" id="tsp">SPIN</button><p class="tnote" id="tnt"></p>';
+  $('tsp').onclick=function(){this.disabled=true;var n=0,t=setInterval(function(){n++;for(var k=0;k<3;k++){var e=$('tr'+k);if(!e)return clearInterval(t);if(n<10+k*5)e.textContent=sy[Math.floor(Math.random()*5)];else e.textContent='👑'}tSnd('click');if(n>=20){clearInterval(t);tSnd('coin');$('tnt').innerHTML='3 👑 : <b>+500 Coins</b> ! Il y a aussi le <b>Plus ou moins</b>, et tu peux <b>regarder des pubs</b> pour gagner des Coins.';ok()}},90)}}},
+ {t:'🚀 À toi de jouer !',h:'',run:function(st,ok){
+  st.innerHTML='<div class="tend"><div>👥 <b>Communauté</b> : ajoute des amis, fais ton équipe de 11 et ta tier list.</div><div>🤝 <b>Parrainage</b> : ton code est dans 👤 Paramètres du compte. Chaque ami invité vous donne un <b>Pack Épique+</b> à tous les deux.</div><div>💬 Rejoins le <b>Discord</b> pour les nouveautés et les concours.</div></div>';ok()}}];
 function tutoOffer(sim){closePick();var d=document.createElement('div');d.id='pk';d.className='pickov';
- d.innerHTML='<div class="pickbox acct refbox"><div class="refhd"><span class="refic">🧭</span><h2>Petite visite ?</h2><p class="mut">Découvre le site en '+TUTO.length+' étapes rapides (moins d\'une minute).</p></div><button class="btn gold big-b refgo" id="tgo">Commencer la visite</button><button class="btn ghost refno" id="tno">Passer</button></div>';
- document.body.appendChild(d);$('tno').onclick=function(){closePick();if(sim)tutoEnd(sim)};$('tgo').onclick=function(){closePick();tutoStep(0,sim)}}
-var tutoBack='';
-function tutoStep(i,sim){var st=TUTO[i];if(!st)return tutoEnd(sim);if(i===0)tutoBack=tab;
- var o=$('tuto');if(!o){o=document.createElement('div');o.id='tuto';document.body.appendChild(o);document.documentElement.classList.add('tuto-on');o.addEventListener('touchmove',function(e){e.preventDefault()},{passive:false})}
- if(tab!==st[0]){tab=st[0];render()}scrollTo(0,0);
+ d.innerHTML='<div class="pickbox acct refbox"><div class="refhd"><span class="refic">🧭</span><h2>Petite visite ?</h2><p class="mut">Essaie le jeu en '+TUTO.length+' étapes : ouvre un pack, revends, achète, tourne la roue… C\'est pour de faux, rien n\'est dépensé.</p></div><button class="btn gold big-b refgo" id="tgo">Commencer la visite</button><button class="btn ghost refno" id="tno">Passer</button></div>';
+ document.body.appendChild(d);$('tno').onclick=function(){closePick();if(!sim)toast('Bon jeu ! 🎉')};$('tgo').onclick=function(){closePick();tutoStep(0,sim)}}
+function tutoStep(i,sim){var st=TUTO[i];if(!st)return tutoEnd(sim);
+ var o=$('tuto');if(!o){o=document.createElement('div');o.id='tuto';document.body.appendChild(o);document.documentElement.classList.add('tuto-on')}
  var dots='';for(var k=0;k<TUTO.length;k++)dots+='<i'+(k===i?' class="on"':k<i?' class="ok"':'')+'></i>';
- o.innerHTML='<div class="tcard"><div class="tdots">'+dots+'</div><h3>'+st[1]+'</h3><p>'+st[2]+'</p><div class="tbtn">'+(i?'<button class="btn sm ghost" id="tpv">← Retour</button>':'<button class="btn sm ghost" id="tsk">Passer</button>')+'<span class="mut sm">'+(i+1)+' / '+TUTO.length+'</span><button class="btn sm gold" id="tnx">'+(i===TUTO.length-1?'Terminer ✓':'Suivant →')+'</button></div></div>';
- $('tnx').onclick=function(){tutoStep(i+1,sim)};if($('tpv'))$('tpv').onclick=function(){tutoStep(i-1,sim)};if($('tsk'))$('tsk').onclick=function(){tutoEnd(sim)}}
+ var last=i===TUTO.length-1;
+ o.innerHTML='<div class="tbox"><div class="tdots">'+dots+'</div><div class="thd"><h3>'+st.t+'</h3><button class="btn sm ghost" id="tsk">Quitter</button></div>'+(st.h?'<p class="thint">👉 '+st.h+'</p>':'')+'<div class="tstage" id="tst"></div><div class="tbtn">'+(i?'<button class="btn sm ghost" id="tpv">← Retour</button>':'<span></span>')+'<span class="mut sm">'+(i+1)+' / '+TUTO.length+'</span><button class="btn sm '+(last?'gold':'ghost')+'" id="tnx">'+(last?'Terminer ✓':'Suivant →')+'</button></div>'+(sim?'<p class="mut sm tsim">Simulation</p>':'')+'</div>';
+ st.run($('tst'),function(){var b=$('tnx');if(b){b.classList.remove('ghost');b.classList.add('gold','pulse')}});
+ $('tnx').onclick=function(){tutoStep(i+1,sim)};if($('tpv'))$('tpv').onclick=function(){tutoStep(i-1,sim)};$('tsk').onclick=function(){tutoEnd(sim)}}
 window.elTuto={ask:refAsk,offer:tutoOffer,step:tutoStep,login:function(){return loginPick()},go:function(t){tab=t;render()},setLogin:function(l,p){LOGIN=l;PROFILE=p}};
-function tutoEnd(sim){var o=$('tuto');if(o)o.remove();document.documentElement.classList.remove('tuto-on');tab=sim?(tutoBack||'admin'):'home';render();scrollTo(0,0);if(!sim)toast('Bon jeu ! 🎉')}
+function tutoEnd(sim){var o=$('tuto');if(o)o.remove();document.documentElement.classList.remove('tuto-on');if(!sim){tab='home';render();scrollTo(0,0);toast('Bon jeu ! 🎉')}}
 function loginPick(){closePick();var d=document.createElement('div');d.id='pk';d.className='pickov lpk';d.innerHTML='<div class="pickbox acct lpick"><div class="achead"><div class="atx"><h2>Connexion</h2><span class="mut sm">Choisis comment te connecter</span></div><button class="btn sm ghost" id="pkx" aria-label="Fermer">✕</button></div><button class="dbtn lp-big ldiscord" id="lpd"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.042-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009c.12.099.246.198.373.292a.077.077 0 0 1-.006.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029zM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.42 0-1.333.956-2.418 2.157-2.418 1.21 0 2.176 1.095 2.157 2.419 0 1.333-.956 2.419-2.157 2.419zm7.975 0c-1.183 0-2.157-1.086-2.157-2.42 0-1.333.955-2.418 2.157-2.418 1.21 0 2.176 1.095 2.157 2.419 0 1.333-.946 2.419-2.157 2.419z"/></svg> Se connecter avec Discord</button><button class="dbtn lp-big lgoogle" id="lpg"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> Continuer avec Google</button><p class="mut sm">Déjà un compte Discord ? Connecte-toi avec Discord, puis lie Google dans 👤 Paramètres du compte.</p></div>';document.body.appendChild(d);d.onclick=function(e){if(e.target===d)closePick()};$('pkx').onclick=closePick;$('lpd').onclick=function(){SB.auth.signInWithOAuth({provider:'discord',options:{redirectTo:location.origin+'/'}})};$('lpg').onclick=function(){SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/',queryParams:{prompt:'select_account'}}})}}
 function doLogout(){var done=function(){try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('sb-')===0)localStorage.removeItem(k)})}catch(e){}location.href='/'};try{SB.auth.signOut().then(done,done)}catch(e){done()}}
 function boot(){var cfg=window.EL_CONFIG||{},started=false;
