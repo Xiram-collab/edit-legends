@@ -2204,6 +2204,7 @@ function adCasino(){api('acasino').then(function(d){if(!adAlive('casino'))return
   tile('Tours de machine',fmt(T.n),fmt(T.fs)+' tours gratuits')+
   tile('Parties de plus ou moins',fmt(T.hn),'')+
   tile('Crédits dans les machines',fmt(T.cred)+' '+CUR,'pas encore encaissés')+
+  tile('Pubs regardées',fmt(Math.round((T.ads||0)/(CASC.ADS.coins||100)*(CASC.ADS.n||3))),fmt(Math.round((T.ads||0)/(CASC.ADS.coins||100)))+' récompenses de '+(CASC.ADS.coins||100)+' '+CUR+' ('+(CASC.ADS.n||3)+' pubs chacune)')+
   tile('Coins des pubs',fmt(T.ads)+' '+CUR,'')+
   '</div><p class="mut sm" style="margin:10px 0 0">Rendu prévu de la machine : '+d.rtp.map(function(x){return 'mise '+x.b+' → '+pc(x.rtp)}).join(' · ')+'</p></div>'+
   '<div class="panel"><h3>Tous les joueurs du casino ('+d.top.length+')</h3>'+(d.top.length?'<div class="tw"><table class="at"><tr><th>#</th><th>Joueur</th><th>Tours</th><th>Plus ou moins</th><th>Misé</th><th>Gagné</th><th>Bilan</th><th>En machine</th></tr>'+d.top.map(function(p,k){var net=p.won-p.bet;return '<tr class="clk" data-pl="'+esc(p.id)+'"><td>'+(k+1)+'</td><td><div class="who">'+uav(p)+esc(p.name)+'</div></td><td>'+fmt(p.n)+'</td><td>'+fmt(p.hn)+'</td><td>'+fmt(p.bet)+'</td><td>'+fmt(p.won)+'</td><td style="color:'+(net>=0?'#7dffb8':'#ff6b9a')+'">'+(net>=0?'+':'−')+fmt(Math.abs(net))+'</td><td>'+fmt(p.cred)+'</td></tr>'}).join('')+'</table></div>':'<p class="mut sm">Personne n\'a encore joué.</p>')+'</div>'+
