@@ -25,5 +25,9 @@ const ok = (m) => console.log('ok  ' + m);
     db.saves.get('C').data.col = {}; await h('tokA', { action: 'acardwipe', id: w });
     const mC = db.saves.get('C').data.money; r = await h('tokA', { action: 'acomp', go: 1 });
     assert.strictEqual(db.saves.get('C').data.money, mC + 150); ok('carte effacée avant : les anciens propriétaires sont retrouvés dans le journal'); }
+  { // « Ma carte » : la carte Éditeur est retirée, une Creative Warrior du même nom existe → le lien passe dessus tout seul
+    const ed = cards.findIndex((c, i) => i > 5 && c[1] === 0 && !c[5]); cards.push([cards[ed][0], 4, 4, '', '']); const cw = cards.length - 1;
+    await db.cardOwnerSet(ed, 'C'); await h('tokA', { action: 'acardretire', id: ed, retired: true });
+    const r2 = await h('tokC', { action: 'mycard' }); assert.strictEqual(r2.json.card.id, cw); ok('Ma carte : passe sur la nouvelle carte du même nom quand l\'ancienne est retirée'); }
   assert.strictEqual((await h('tokB', { action: 'acomp' })).status, 403); ok('réservé au propriétaire');
 })().catch((e) => { console.error('ECHEC', e); process.exit(1); });
