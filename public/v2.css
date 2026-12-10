@@ -1704,3 +1704,7 @@ html.v2 .advc.opening{opacity:.6;animation:none}
 @keyframes advp{0%,100%{transform:scale(1) rotate(0)}25%{transform:scale(1.05) rotate(-2deg)}50%{transform:scale(1.07) rotate(0)}75%{transform:scale(1.05) rotate(2deg)}}
 @keyframes advo{0%{transform:scale(.5) rotateY(180deg)}100%{transform:scale(1) rotateY(0)}}
 html.v2 .advc.miss{filter:grayscale(1) brightness(.55)}html.v2 .advc.miss span{color:#ff9aa5;font-weight:800;text-transform:uppercase}
+
+.whb{margin:6px 0 12px;padding:10px 14px;border-radius:12px;background:rgba(255,176,46,.12);border:1px solid rgba(255,176,46,.45);color:#ffe2a6;font-size:14px;line-height:1.4}
+.whb.on{background:linear-gradient(135deg,rgba(255,61,129,.25),rgba(255,176,46,.25));border-color:#ffb02e;color:#fff;animation:whbp 1.6s ease-in-out infinite}
+@keyframes whbp{50%{box-shadow:0 0 22px rgba(255,176,46,.55)}}
