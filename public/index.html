@@ -325,6 +325,8 @@ body{background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-grad
 .hint,.hdr{color:var(--mut);text-transform:uppercase;letter-spacing:.14em;font-size:.8em;font-weight:700;position:relative;z-index:2}
 .skip{position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#ffffff14;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:.8em;text-transform:uppercase;letter-spacing:.08em;z-index:3}
 .cstage{position:relative;display:grid;place-items:center}
+.nxr{position:relative;z-index:3;margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 22px;border-radius:14px;background:linear-gradient(135deg,#27e0ff33,#b45cff33);border:1px solid #27e0ff88;color:#fff;font-weight:700;font-size:.95em;cursor:pointer;box-shadow:0 6px 24px #0006}.nxr small{font-weight:500;font-size:.78em;opacity:.75}.nxr:active{transform:scale(.96)}
+.skn{position:absolute;left:50%;top:7%;transform:translateX(-50%);padding:8px 18px;border-radius:999px;background:#0b0618e6;border:1px solid var(--a);color:#fff;font-weight:700;z-index:4;pointer-events:none;animation:skn 1.6s ease forwards}@keyframes skn{0%{opacity:0;transform:translate(-50%,10px) scale(.9)}15%{opacity:1;transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-14px)}}
 .rays{position:absolute;width:210%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--a) 55%,transparent) 0 6deg,transparent 6deg 18deg);mask-image:radial-gradient(circle,#000 0,transparent 62%);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 62%);opacity:0;transform:scale(.3);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1);animation:spin 14s linear infinite;pointer-events:none}
 .cstage.lit .rays{opacity:1;transform:scale(1)}
 @keyframes spin{to{rotate:360deg}}
@@ -767,6 +769,7 @@ var RAR=[
  {n:'Épique',c:'var(--r3)',p:5.5,v:40},
  {n:'Légendaire',c:'var(--r4)',p:2,v:150},
  {n:'Mythique',c:'var(--r5)',p:.3,v:600}];
+var RPL=['communes','atypiques','rares','épiques','légendaires','mythiques'];
 var CATS=['Éditeur','Influenceur','Maps','Structure','Creative Warrior','Buildfighter','Mappeur','Esport'];
 /* Catégories « joueur » : éditeurs, influenceurs et les nouvelles (Creative Warrior, Buildfighter, Mappeur, Esport) : forme ronde, utilisables dans le Mon 11 */
 function ISP(k){return k<2||k>=4}
@@ -1057,7 +1060,8 @@ function reveal(list,prev,intro,hol){prev=prev||{};busy=true;var pr=list.map(fun
  function burst(){if(phase!=='pack')return;phase='cards';clearTimeout(timer);sfx('boom');var pk=$('pk3d');if(pk)pk.classList.add('split');flash('#fff');burstFx(innerWidth/2,innerHeight/2,'#27e0ff',70,16);setTimeout(show,420)}
  function show(){flipped=false;var c=CARDS[list[step]],r=c[2];
   ov.className='over';
-  ov.innerHTML='<div class="hdr">Carte '+(step+1)+' / '+list.length+'</div><div class="cstage" style="--a:'+HEX[r]+'"><div class="rays"></div><div class="fc enter" style="--a:'+HEX[r]+'"><div class="fi"><div class="face back'+(r>=3?' rbk':'')+(hfl[step]?' hback':'')+'">'+(hfl[step]?'<i class="hbr"></i><i class="hbs"></i><i class="hsp" style="--x:12%;--y:18%;--d:0s"></i><i class="hsp" style="--x:82%;--y:12%;--d:.3s"></i><i class="hsp" style="--x:70%;--y:46%;--d:.7s"></i><i class="hsp" style="--x:20%;--y:60%;--d:.5s"></i><i class="hsp" style="--x:55%;--y:84%;--d:.9s"></i><i class="hsp" style="--x:88%;--y:76%;--d:.15s"></i>':'')+'<div class="bk"><div class="bkin"><div class="sun"></div><div class="emb">'+LOGO+'</div><div class="bkt"><i></i><b>EDIT LEGENDS</b><i></i></div><div class="bks">★ ★ ★</div></div></div></div><div class="face front">'+cardHTML(list[step],{isNew:isNew[step],hs:hfl[step]?2:0})+'</div></div></div></div><div class="hint" id="hint">Touche la carte pour la retourner</div><button class="skip" id="skip">Tout révéler ▸▸</button>';if(r>=3){var fcd0=ov.querySelector('.face.front .card');if(fcd0)fcd0.dataset.st='0'}}
+  ov.innerHTML='<div class="hdr">Carte '+(step+1)+' / '+list.length+'</div><div class="cstage" style="--a:'+HEX[r]+'"><div class="rays"></div><div class="fc enter" style="--a:'+HEX[r]+'"><div class="fi"><div class="face back'+(r>=3?' rbk':'')+(hfl[step]?' hback':'')+'">'+(hfl[step]?'<i class="hbr"></i><i class="hbs"></i><i class="hsp" style="--x:12%;--y:18%;--d:0s"></i><i class="hsp" style="--x:82%;--y:12%;--d:.3s"></i><i class="hsp" style="--x:70%;--y:46%;--d:.7s"></i><i class="hsp" style="--x:20%;--y:60%;--d:.5s"></i><i class="hsp" style="--x:55%;--y:84%;--d:.9s"></i><i class="hsp" style="--x:88%;--y:76%;--d:.15s"></i>':'')+'<div class="bk"><div class="bkin"><div class="sun"></div><div class="emb">'+LOGO+'</div><div class="bkt"><i></i><b>EDIT LEGENDS</b><i></i></div><div class="bks">★ ★ ★</div></div></div></div><div class="face front">'+cardHTML(list[step],{isNew:isNew[step],hs:hfl[step]?2:0})+'</div></div></div></div>'+(function(){var tg=nextR();return tg>step+1?'<button class="nxr" id="nxr">Skip jusqu\'à la prochaine rareté ▸<small>'+(tg-step)+' '+RPL[r]+' d\'un coup</small></button>':''})()+'<div class="hint" id="hint">Touche la carte pour la retourner</div><button class="skip" id="skip">Tout révéler ▸▸</button>';if(r>=3){var fcd0=ov.querySelector('.face.front .card');if(fcd0)fcd0.dataset.st='0'}}
+ function nextR(){var r0=CARDS[list[step]][2];for(var k=step+1;k<list.length;k++){if(CARDS[list[k]][2]>r0||hfl[k])return k}return -1}
  function doFlip(){flipped=true;ready=false;var my=step,fc=ov.querySelector('.fc'),st=ov.querySelector('.cstage'),r=CARDS[list[step]][2],big=r>=3,col=HEX[r],pre=[0,0,0,1600,2400,3200][r],dur=[520,520,520,1700,2200,2700][r],g=null;
   if(!fc){flipped=false;ready=true;return}
   var h0=$('hint');if(h0)h0.textContent='';
@@ -1089,6 +1093,7 @@ function reveal(list,prev,intro,hol){prev=prev||{};busy=true;var pr=list.map(fun
  ov.onclick=function(e){
   if(phase==='pack'){if(!started){started=true;packRumble();timer=setTimeout(burst,1900);return}burst();return}
   if(phase==='cards'){if(e.target.id==='skip'){summary();return}
+   if(e.target.closest&&e.target.closest('#nxr')){var tg=nextR();if(tg<0)return;var n=tg-step,r0=CARDS[list[step]][2];step=tg;show();sfx('flip');var sn=document.createElement('div');sn.className='skn';sn.style.setProperty('--a',HEX[r0]);sn.textContent='+'+n+' '+RPL[r0]+' révélées';ov.appendChild(sn);setTimeout(function(){sn.remove()},1600);flipped=true;ready=false;var mine=step;setTimeout(function(){if(phase==='cards'&&step===mine)doFlip()},380);return}
    if(!flipped){doFlip();return}
    if(!ready){if(fastFwd)fastFwd();return}step++;if(step>=list.length)summary();else{show();flipped=true;ready=false;var mine=step;setTimeout(function(){if(phase==='cards'&&step===mine)doFlip()},380)};return}
   if(phase==='sum'){var sw=e.target.closest&&e.target.closest('.sw');if(sw){openCardZoom(+sw.dataset.zi);return}}
