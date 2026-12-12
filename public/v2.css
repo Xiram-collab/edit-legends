@@ -1708,3 +1708,4 @@ html.v2 .advc.miss{filter:grayscale(1) brightness(.55)}html.v2 .advc.miss span{c
 .whb{margin:6px 0 12px;padding:10px 14px;border-radius:12px;background:rgba(255,176,46,.12);border:1px solid rgba(255,176,46,.45);color:#ffe2a6;font-size:14px;line-height:1.4}
 .whb.on{background:linear-gradient(135deg,rgba(255,61,129,.25),rgba(255,176,46,.25));border-color:#ffb02e;color:#fff;animation:whbp 1.6s ease-in-out infinite}
 @keyframes whbp{50%{box-shadow:0 0 22px rgba(255,176,46,.55)}}
+.whbh{cursor:pointer;margin:0 0 12px}.whbh .whb{margin:0;font-size:15px}.whbx{display:block;margin-top:4px;font-size:13px;opacity:.9}
