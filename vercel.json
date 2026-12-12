@@ -85,6 +85,22 @@
       "destination": "/api/pub?p=carte&s=:s"
     },
     {
+      "source": "/a-propos",
+      "destination": "/api/pub?p=apropos"
+    },
+    {
+      "source": "/actus",
+      "destination": "/api/pub?p=actus"
+    },
+    {
+      "source": "/map-fortnite",
+      "destination": "/api/pub?p=map"
+    },
+    {
+      "source": "/scene-edit",
+      "destination": "/api/pub?p=scene"
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "/api/pub?p=sitemap"
     }
