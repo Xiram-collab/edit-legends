@@ -147,15 +147,15 @@ const count = async (tok, i) => ((await call(tok, { action: 'me' })).json.state.
   r = await call('tokB', { action: 'sell', i: dd }); assert.strictEqual(r.status, 400); assert.strictEqual(await count('tokB', dd), dc);
   r = await call('tokB', { action: 'sellmany', items: [[dd, dc]] }); assert.strictEqual(r.status, 400); ok('une carte proposée ne compte pas comme doublon : impossible de la vendre');
   await give('B', dd, 1);
-  const jet = async (t) => (await call(t, { action: 'me' })).json.state.jet || 0; const b0 = await jet('tokB'); r = await call('tokB', { action: 'sell', i: dd }); assert.strictEqual(r.status, 200); assert.ok((await jet('tokB')) > b0); assert.strictEqual(await count('tokB', dd), dc); ok('seul le vrai doublon (en plus de la carte proposée) reste vendable');
+  const b0 = await bank('tokB'); r = await call('tokB', { action: 'sell', i: dd }); assert.strictEqual(r.status, 200); assert.ok((await bank('tokB')) > b0); assert.strictEqual(await count('tokB', dd), dc); ok('seul le vrai doublon (en plus de la carte proposée) reste vendable');
   const offer = (await call('tokD', { action: 'mlist' })).json.open.find((x) => x.card === dd && x.mine !== true); assert.ok(offer); r = await call('tokC', { action: 'mbuy', id: offer.id }); assert.strictEqual(r.status, 200); ok('la copie en vente reste achetable');
 
   // vente rapide : doublons ou dernière copie, tout ou rien
   const q1 = idOf(0), q2 = idOf(1); await give('B', q1, 3); await give('B', q2, 2);
-  const qc1 = await count('tokB', q1), qc2 = await count('tokB', q2), bq = await bank('tokB'), jq = (await call('tokB', { action: 'me' })).json.state.jet || 0;
+  const qc1 = await count('tokB', q1), qc2 = await count('tokB', q2), bq = await bank('tokB');
   r = await call('tokB', { action: 'sellmany', items: [[q1, qc1 + 1]] }); assert.strictEqual(r.status, 400); assert.strictEqual(await count('tokB', q1), qc1); assert.strictEqual(await bank('tokB'), bq); ok('vente rapide : plus que ce qu\'on a, rien n\'est vendu');
   r = await call('tokB', { action: 'sellmany', items: [[q1, qc1 - 1], [q2, qc2]] }); assert.strictEqual(r.status, 200);
-  assert.strictEqual(r.json.gain, (qc1 - 1) * C.RAR[0].v + qc2 * C.RAR[1].v); assert.strictEqual(await count('tokB', q1), 1); assert.strictEqual(await count('tokB', q2), 0); assert.strictEqual(await bank('tokB'), bq); assert.strictEqual((await call('tokB', { action: 'me' })).json.state.jet, jq + r.json.gain); ok('vente rapide : doublons et dernière copie vendus d\'un coup, jetons crédités');
+  assert.strictEqual(r.json.gain, (qc1 - 1) * C.RAR[0].v + qc2 * C.RAR[1].v); assert.strictEqual(await count('tokB', q1), 1); assert.strictEqual(await count('tokB', q2), 0); assert.strictEqual(await bank('tokB'), bq + r.json.gain); ok('vente rapide : doublons et dernière copie vendus d\'un coup, Coins crédités');
   r = await call('tokB', { action: 'sellmany', items: [] }); assert.strictEqual(r.status, 400); r = await call('tokB', { action: 'sellmany', items: [[q1, -2]] }); assert.strictEqual(r.status, 400); ok('vente rapide : sélection vide ou invalide refusée');
 
   // pastille admin : propositions de cartes de joueurs en attente

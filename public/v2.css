@@ -2010,3 +2010,20 @@ html.v2 .wallet .purse::before{width:19px;height:19px}
 @keyframes tkpulse{50%{transform:scale(1.05)}}
 .tkbuy>*{width:auto!important;max-width:90%;margin:0!important;flex:none}
 .tkbuy b{display:inline-block}.tkbuy span{justify-content:center}
+/* ===== crédit de jeu (machine à sous + ticket) ===== */
+.crb{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;width:min(1060px,100%);margin:0 auto 10px;padding:12px 14px;border-radius:18px;background:linear-gradient(135deg,#131c44,#1b1046);border:1.5px solid #7c5cff66;box-shadow:0 8px 30px #0006}
+.crv{display:flex;flex-direction:column;gap:2px;padding:6px 16px;border-radius:14px;background:#0008;border:1px solid #ffffff18;min-width:170px}
+.crv span{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:#9aa7c7}
+.crv b{font:900 34px/1 var(--fd,system-ui);color:#7dffb8;text-shadow:0 0 18px #3ddc8466}
+.crv small{font-size:12px;color:#c3cdee;font-weight:700}
+.cri{display:flex;flex-direction:column;gap:8px;min-width:0}
+.crb .gcur{margin:0;justify-content:flex-start;flex-wrap:wrap}
+.cra{display:flex;gap:6px;flex-wrap:wrap}
+.cra button{padding:9px 14px;border-radius:12px;border:1.5px solid #ffcf3d88;background:#ffcf3d1a;color:#ffe08a;font-weight:900;font-size:14px;cursor:pointer}
+.cra button:hover:not(:disabled){background:#ffcf3d33}.cra button:disabled{opacity:.35;cursor:not-allowed}
+.crcash{display:flex;flex-direction:column;align-items:center;padding:12px 20px;border-radius:14px;border:0;background:linear-gradient(180deg,#3ddc84,#1fa35c);color:#03210f;font:900 17px var(--fd,system-ui);text-transform:uppercase;box-shadow:0 5px 0 #0f6b39;cursor:pointer}
+.crcash small{font-size:12px;font-weight:800}.crcash:disabled{filter:grayscale(1);opacity:.5;box-shadow:none;cursor:not-allowed}
+.crcash:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 #0f6b39}
+.crn{width:min(1060px,100%);margin:0 auto 10px;text-align:center;font-size:12.5px;color:#9aa7c7}
+.scrside .crb{grid-template-columns:1fr;width:100%;gap:10px}.scrside .crv{min-width:0}.scrside .crcash{width:100%}.scrside .crn{width:100%;text-align:left}
+@media(max-width:760px){.crb{grid-template-columns:1fr;gap:10px}.crv{min-width:0}.crcash{width:100%}}
