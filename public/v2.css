@@ -1883,3 +1883,32 @@ html.v2 body.betanv .gsub .gsw button{border-radius:10px}
 .htn{position:absolute;top:10px;right:10px;min-width:22px;height:22px;border-radius:999px;background:#ff3d81;color:#fff;font-style:normal;font-weight:900;font-size:12px;display:grid;place-items:center}
 @media(max-width:800px){.htg{grid-template-columns:1fr 1fr;gap:10px}.htc{padding:12px;gap:8px}.hti{width:38px;height:38px}.htx b{font-size:15.5px}.htx span{font-size:12px}}
 @media(max-width:600px){.jetb{display:none}}
+/* ===== mode test : machine à sous v2 ===== */
+.gcur{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 auto 12px}
+.gcur>span{color:#c3cdee;font-weight:700;font-size:14px}
+.gcur button{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;border:2px solid #ffffff26;background:#0e1b56;color:#fff;font-weight:800;cursor:pointer}
+.gcur button.on{border-color:#ffcf3d;background:#ffcf3d22;color:#ffe08a}.gcur button b{color:#fff}
+.gcur .cn{width:16px;height:16px}
+.slotb .cabb{display:flex!important;justify-content:center!important;grid-template-columns:none!important}
+.slotb .spinb{margin:0 auto}
+.slotb .adsb{margin:0 auto 14px}
+.pbox{display:flex;flex-direction:column;gap:12px}
+.pbs{border-radius:14px;background:#0b1546;border:1px solid #ffffff14;padding:10px 12px}
+.pbs.hol{background:linear-gradient(135deg,#ff6ad51a,#94d0ff1a);border-color:#c58bff55}.pbs.clv{background:#3ddc8414;border-color:#3ddc8444}
+.pbt{font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#9fb0e0;margin:0 0 6px}
+.pbr{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:5px 0;border-top:1px solid #ffffff0d}.pbr:first-of-type{border-top:0}
+.pbi{display:inline-flex;gap:3px}.pbi .mcc{width:13px;height:17px;border-radius:4px}.pbi .mcl svg{width:16px;height:16px}
+.pbl{display:flex;flex-direction:column;color:#e6ecff;font-size:13.5px;font-weight:600}.pbp{font-style:normal;font-size:10.5px;color:#ff9ac4}
+.pbv{display:inline-flex;align-items:center;gap:4px;color:#ffe08a;font-size:15px;white-space:nowrap}.pbv .cn{width:14px;height:14px}
+.pbr.sm .pbv{color:#c58bff}
+.pbo{font-size:11px;color:#ff9ac4;text-align:center}
+@media(min-width:801px){.glob{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.glob-j .cn{width:18px;height:18px}
+/* ===== nav PC en 3 groupes ===== */
+@media(min-width:801px){
+ html.v2 body.betanv nav#tabs{display:flex}
+ html.v2 body.betanv #tabs .tg-home,html.v2 body.betanv #tabs .tg-col,html.v2 body.betanv #tabs .tg-mk{flex:0 1 160px}
+ html.v2 body.betanv #tabs .tg-jeu{flex:0 1 220px;margin:0 auto;background:linear-gradient(180deg,#2b3fa8,#1a2a86);border-color:#ffffff30;font-size:18px}
+ html.v2 body.betanv #tabs .tg-rank,html.v2 body.betanv #tabs .tg-com{flex:0 1 170px}
+ html.v2 body.betanv #tabs .tg-mk{margin-right:18px}html.v2 body.betanv #tabs .tg-rank{margin-left:18px}
+}
