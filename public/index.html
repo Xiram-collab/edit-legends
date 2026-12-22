@@ -718,7 +718,7 @@ body.light .nban,body.light .nban *{color:#fff}
 .over{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 .over #ok{position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30}
 </style>
-<link rel="stylesheet" href="v2.css?v=20261222j">
+<link rel="stylesheet" href="v2.css?v=20261222k">
 <script>try{if(localStorage.getItem('elv1')!=='1')document.documentElement.classList.add('v2')}catch(e){document.documentElement.classList.add('v2')}</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});try{var c=JSON.parse(localStorage.getItem('el_consent')||'null');if(c&&c.a&&Date.now()-c.t<34e9)gtag('consent','update',{analytics_storage:'granted'})}catch(e){}gtag('js',new Date());gtag('config','G-8D50N5DHNX');</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8D50N5DHNX"></script>
@@ -2714,7 +2714,7 @@ function bndPages(){var P=[];for(var r=RAR.length-1;r>=0;r--){var L=[];CARDS.for
  return P}
 function bndPageH(pg,side){if(!pg)return '<div class="bpage '+side+' blank"><div class="bpgin"></div></div>';var r=pg.r,h='';
  for(var k=0;k<9;k++){var i=pg.items[k];if(i==null){h+='<div class="bslot empty"></div>';continue}var c=CARDS[i],n=NRM(i),hh=HOL(i);
-  h+=S.col[i]?'<div class="bslot" data-zi="'+i+'">'+cardHTML(i,{hs:HS(i)})+(n>1||hh?'<span class="bqty">'+(n?'×'+n:'')+(hh?(n?' ':'')+'<i class="bqh">Holo</i>':'')+'</span>':'')+'</div>':'<div class="bslot miss" style="--c:'+HEX[r]+'"><div class="bsil"><span>?</span><b>'+esc(c[0])+'</b></div></div>'}
+  h+=S.col[i]?'<div class="bslot" data-zi="'+i+'">'+cardHTML(i,{hs:HS(i)})+(hh&&n?'<span class="bqty full">Full</span>':n>1?'<span class="bqty">×'+n+'</span>':'')+'</div>':'<div class="bslot miss" style="--c:'+HEX[r]+'"><div class="bsil"><span>?</span><b>'+esc(c[0])+'</b></div></div>'}
  return '<div class="bpage '+side+'" style="--c:'+HEX[r]+'"><div class="bpgh"><b>'+RAR[r].n+'</b><span>'+pg.own+' / '+pg.tot+(pg.np>1?' · page '+(pg.k+1)+'/'+pg.np:'')+'</span></div><div class="bpgin">'+h+'</div></div>'}
 function bndFilt(){var has={};CARDS.forEach(function(c,i){if(c&&c[0]!=='?'&&(!c[5]||S.col[i]))has[c[1]]=1});
  var cats=[-1].concat(CATS.map(function(x,k){return k}).filter(function(k){return has[k]}));
