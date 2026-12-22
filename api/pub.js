@@ -317,6 +317,7 @@ function pageActus(list) {
     '<h1>Nouveautés d\'Edit Legends</h1>' +
     '<p class="lead">Le jeu évolue en continu : nouvelles cartes à chaque mise à jour, nouvelles fonctionnalités et événements. Cette page résume les changements les plus importants.</p>' +
     '<h2>Décembre 2026</h2>' +
+    '<h3>Mise à jour 1.6 : les cartes du jury</h3><p>19 nouvelles cartes choisies par le jury rejoignent la collection. Elles portent le badge « nouveau » et arrivent avec leurs propres titres (Pionnier 1.6, Légendaires 1.6, Mythiques 1.6, Reflets 1.6, Maître de la 1.6) et une nouvelle mission à paliers « Nouveautés 1.6 » qui rapporte des packs.</p>' +
     '<h3>Calendrier de l\'Avent</h3><p>Du 1er au 24 décembre, une case s\'ouvre chaque jour avec un cadeau : packs, cartes, Coins ou tours de roue gratuits.</p>' +
     '<h3>Connexion avec Google</h3><p>En plus de Discord, on peut maintenant créer son compte avec Google. À l\'inscription, on choisit son pseudo et son logo, et on peut entrer le code de parrainage d\'un ami.</p>' +
     '<h3>Visite guidée pour les nouveaux</h3><p>Les nouveaux joueurs peuvent suivre une visite guidée qui leur fait ouvrir un faux pack, tourner la roue et découvrir le marché, sans toucher à leur vraie collection.</p>' +
