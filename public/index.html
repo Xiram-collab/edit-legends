@@ -2714,7 +2714,7 @@ function bndPages(){var P=[];for(var r=RAR.length-1;r>=0;r--){var L=[];CARDS.for
  return P}
 function bndPageH(pg,side){if(!pg)return '<div class="bpage '+side+' blank"><div class="bpgin"></div></div>';var r=pg.r,h='';
  for(var k=0;k<9;k++){var i=pg.items[k];if(i==null){h+='<div class="bslot empty"></div>';continue}var c=CARDS[i],n=NRM(i),hh=HOL(i);
-  h+=S.col[i]?'<div class="bslot" data-zi="'+i+'">'+cardHTML(i,{hs:HS(i)})+(hh&&n?'<span class="bqty full">Full</span>':n>1?'<span class="bqty">×'+n+'</span>':'')+'</div>':'<div class="bslot miss" style="--c:'+HEX[r]+'"><div class="bsil"><span>?</span><b>'+esc(c[0])+'</b></div></div>'}
+  h+=S.col[i]?'<div class="bslot" data-zi="'+i+'">'+cardHTML(i,{hs:HS(i)})+(n>1?'<span class="bqty">×'+n+'</span>':'')+'</div>':'<div class="bslot miss" style="--c:'+HEX[r]+'"><div class="bsil"><span>?</span><b>'+esc(c[0])+'</b></div></div>'}
  return '<div class="bpage '+side+'" style="--c:'+HEX[r]+'"><div class="bpgh"><b>'+RAR[r].n+'</b><span>'+pg.own+' / '+pg.tot+(pg.np>1?' · page '+(pg.k+1)+'/'+pg.np:'')+'</span></div><div class="bpgin">'+h+'</div></div>'}
 function bndFilt(){var has={};CARDS.forEach(function(c,i){if(c&&c[0]!=='?'&&(!c[5]||S.col[i]))has[c[1]]=1});
  var cats=[-1].concat(CATS.map(function(x,k){return k}).filter(function(k){return has[k]}));
