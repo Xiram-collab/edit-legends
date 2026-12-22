@@ -2000,3 +2000,13 @@ html.v2 .wallet .purse::before{width:19px;height:19px}
 .dupc.zero{opacity:.45}
 .dupc:hover{transform:translateY(-1px)}
 @media(max-width:600px){.dupc{font-size:12px;padding:5px 8px 5px 5px}.duprl{flex-basis:100%}}
+.hdup{margin:22px 0 0}.hdup h2{margin:0 0 10px;font:400 30px/1 var(--fd,Impact);text-transform:uppercase}
+.tkbuy{z-index:8;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;place-items:unset}
+.tkbuy b{padding:14px 30px;border-radius:999px;background:linear-gradient(180deg,#ffe066,#ffb020);color:#2a1700;font:900 22px var(--fd,system-ui);text-transform:uppercase;box-shadow:0 6px 0 #a86a00,0 0 30px #ffcf3d88;animation:tkpulse 1.6s ease-in-out infinite}
+.tkbuy span{display:flex;align-items:center;gap:6px;font-size:18px;color:#fff}.tkbuy span .cn,.tkbuy span .jt{width:20px;height:20px}
+.tkbuy small{color:#9aa7c7;font-weight:700;font-size:13px}
+.tkbuy:hover b{filter:brightness(1.08)}.tkbuy:active b{transform:translateY(4px);box-shadow:0 2px 0 #a86a00}
+.tkbuy.again{background:#0b1540b3;animation:scwin .4s ease both}
+@keyframes tkpulse{50%{transform:scale(1.05)}}
+.tkbuy>*{width:auto!important;max-width:90%;margin:0!important;flex:none}
+.tkbuy b{display:inline-block}.tkbuy span{justify-content:center}
