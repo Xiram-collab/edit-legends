@@ -2035,3 +2035,13 @@ html.v2 .wallet .purse::before{width:19px;height:19px}
 .crx{width:34px;height:34px;border-radius:50%;border:1px solid #ffffff33;background:#ffffff0d;color:#c3cdee;cursor:pointer}
 .slotb .crb{grid-template-columns:1fr;width:min(460px,100%);gap:10px}.slotb .crv{min-width:0}.slotb .crcash{width:100%}.slotb .crn{width:min(460px,100%)}
 .cra{flex-wrap:nowrap}.cra button{flex:1 1 0;min-width:0;padding:9px 4px;white-space:nowrap}@media(max-width:400px){.cra button{font-size:12px}}
+.tkbuy{align-items:center!important;justify-content:center!important;text-align:center}.tkbuy b{align-self:center!important}
+/* barre « changer de jeu » */
+html .gsw{display:flex!important;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:0;background:none;border:0;box-shadow:none}
+html .gsw .gswb{padding:10px 16px!important;border-radius:12px!important;border:1.5px solid #ffcf3d!important;background:#ffcf3d1f!important;color:#ffe08a!important;font:900 15px var(--fd,system-ui)!important;text-transform:uppercase;cursor:pointer;width:auto}
+html .gsw .gswb:hover{background:#ffcf3d33!important}
+html .gsw .gswl{display:flex;gap:6px;flex-wrap:wrap}
+html .gsw .gswc{display:flex!important;align-items:center;gap:6px;padding:8px 12px!important;border-radius:999px!important;border:1px solid #ffffff1f!important;background:#ffffff0a!important;color:#c3cdee!important;font:800 13px Inter,system-ui!important;text-transform:none!important;cursor:pointer}
+html .gsw .gswc span{font-size:16px}html .gsw .gswc.on{background:#27b4ff26!important;border-color:#27b4ff!important;color:#fff!important}
+@media(max-width:600px){html .gsw{gap:6px}html .gsw .gswb{width:100%}html .gsw .gswl{width:100%}html .gsw .gswc{flex:1;justify-content:center;padding:7px 4px!important;font-size:11px!important}}
+@media(max-width:600px){html .gsw .gswl{flex-wrap:nowrap}html .gsw .gswc span{font-size:13px}}
