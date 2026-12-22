@@ -794,7 +794,7 @@ function relAct(){var A=visIds();return RELS.filter(function(r){return A.some(fu
 function curRel(){var a=relAct();return a.length?a[a.length-1]:{v:'',n:0}}
 function newIds(){var r=curRel();if(!r.v)return [];return visIds().filter(function(i){return inRel(r,i)}).reverse()}
 function homeTop(NW){var lc=function(i){return String(CARDS[i][0]).toLowerCase()},sk=HSKIP.map(function(x){return x.toLowerCase()}),out=[];
- HPIN.forEach(function(nm){var l=nm.toLowerCase();for(var i=CARDS.length-1;i>=0;i--){var c=CARDS[i];if(c&&!c[5]&&lc(i)===l){out.push(i);break}}});
+ HPIN.forEach(function(nm){var l=nm.toLowerCase(),best=-1;for(var i=CARDS.length-1;i>=0;i--){var c=CARDS[i];if(c&&!c[5]&&lc(i)===l&&(best<0||c[2]>CARDS[best][2]))best=i}if(best>=0&&out.indexOf(best)<0)out.push(best)});
  NW.slice().sort(function(a,b){return CARDS[b][2]-CARDS[a][2]||a-b}).forEach(function(i){if(out.length<3&&out.indexOf(i)<0&&sk.indexOf(lc(i))<0)out.push(i)});return out}
 function TOT(col){var n=0;CARDS.forEach(function(c,i){if(c&&(!c[5]||(col&&col[i]>0)))n++});return n}
 function devId(){try{var d=localStorage.getItem('el_dv');if(!d){d=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('el_dv',d)}return d}catch(e){return ''}}
