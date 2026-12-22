@@ -718,7 +718,7 @@ body.light .nban,body.light .nban *{color:#fff}
 .over{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 .over #ok{position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30}
 </style>
-<link rel="stylesheet" href="v2.css?v=20261223c">
+<link rel="stylesheet" href="v2.css?v=20261223d">
 <script>try{if(localStorage.getItem('elv1')!=='1')document.documentElement.classList.add('v2')}catch(e){document.documentElement.classList.add('v2')}</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});try{var c=JSON.parse(localStorage.getItem('el_consent')||'null');if(c&&c.a&&Date.now()-c.t<34e9)gtag('consent','update',{analytics_storage:'granted'})}catch(e){}gtag('js',new Date());gtag('config','G-8D50N5DHNX');</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8D50N5DHNX"></script>
@@ -1194,7 +1194,7 @@ function bindShop(){
  var sc=$('shopcode');if(sc)sc.onclick=function(){tab='code';render();scrollTo(0,0)};
  var sw=$('shopwheel');if(sw)twice(sw,function(){if(S.money<SPIN_PRICE||busy)return;autoPay=true;tab='code';render();scrollTo(0,0)},'Confirmer : '+fmt(SPIN_PRICE)+' '+CUR);
  var ss=$('shopsell');if(ss)ss.onclick=function(){quickSellAll()};bindEx();
- [].forEach.call(document.querySelectorAll('[data-b]'),function(b){twice(b,function(){var p=PACKS[+b.dataset.b];if(S.money<p.price||busy)return;sfx('buy');openVia({action:'open',kind:'buy',g:p.g})},'Confirmer l\'achat')})}
+ [].forEach.call(document.querySelectorAll('[data-b]'),function(b){twice(b,function(){var p=PACKS[+b.dataset.b];if(S.money<p.price||busy)return;sfx('buy');busy=true;act({action:'open',kind:'buy',g:p.g}).then(function(r){busy=false;setState(r.state);setPurse();wpBadge();csnd&&csnd('coin');var w=WPT.filter(function(x){return x.g===p.g})[0];toast('📦 '+(w?w.n:'Pack')+' ajouté à tes packs en attente (en bas à gauche)');render();var wb=$('pkb');if(wb){wb.classList.remove('pkbump');void wb.offsetWidth;wb.classList.add('pkbump')}}).catch(function(){busy=false})},'Confirmer l\'achat')})}
 function rShop(){tab='home';render()}
 function rProb(){var h='<div class="panel"><h2>Probabilités par carte tirée</h2><p class="mut sm">Chance que chaque carte d\'un pack soit de cette rareté (5 cartes par pack).</p><table><tr><th>Rareté</th><th>Chance</th><th>Valeur</th></tr>'+
  RAR.map(function(r,i){return '<tr style="color:'+HEX[i]+'"><td><b>'+r.n+'</b></td><td>'+pctF(r.p)+'</td><td>'+fmt(r.v)+' '+CUR+'</td></tr>'}).join('')+'</table>'+

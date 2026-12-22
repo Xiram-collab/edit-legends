@@ -42,8 +42,9 @@ let n = 0; const ok = (name) => { n++; console.log('ok  ' + name); };
   r = await call('tokA', { action: 'me' }); assert.strictEqual(r.json.isAdmin, true);
 
   // achat
-  r = await call('tokA', { action: 'open', kind: 'buy', g: 3 }); assert.strictEqual(r.json.state.money, 99000);
-  assert.ok(r.json.cards.some((i) => cards[i][2] >= 3), 'Épique+ garanti'); ok('achat pack Épique+ : débit + carte garantie');
+  r = await call('tokA', { action: 'open', kind: 'buy', g: 3 }); assert.strictEqual(r.json.state.money, 99000); assert.strictEqual(r.json.state.wp[3], (r.json.state.wp[3] || 0) && r.json.state.wp[3]); assert.ok(r.json.state.wp[3] >= 1); assert.ok(!r.json.cards);
+  r = await call('tokA', { action: 'openwp', g: 3 }); assert.strictEqual(r.status, 200, JSON.stringify(r.json));
+  assert.ok(r.json.cards.some((i) => cards[i][2] >= 3), 'Épique+ garanti'); ok('achat pack Épique+ : débit, pack mis en attente, puis ouvert avec carte garantie');
 
   // revente
   await call('tokA', { action: 'admin', a: 'call' }); await call('tokA', { action: 'admin', a: 'call' });
