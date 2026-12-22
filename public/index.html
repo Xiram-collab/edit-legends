@@ -718,7 +718,7 @@ body.light .nban,body.light .nban *{color:#fff}
 .over{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 .over #ok{position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30}
 </style>
-<link rel="stylesheet" href="v2.css?v=20261222a">
+<link rel="stylesheet" href="v2.css?v=20261222c">
 <script>try{if(localStorage.getItem('elv1')!=='1')document.documentElement.classList.add('v2')}catch(e){document.documentElement.classList.add('v2')}</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});try{var c=JSON.parse(localStorage.getItem('el_consent')||'null');if(c&&c.a&&Date.now()-c.t<34e9)gtag('consent','update',{analytics_storage:'granted'})}catch(e){}gtag('js',new Date());gtag('config','G-8D50N5DHNX');</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8D50N5DHNX"></script>
@@ -2596,7 +2596,7 @@ function openWaitingPack(g,card){if(busy||netBusy||!(wpN(g)>0))return;if(g===5&&
 /* ---------- événements ---------- */
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('button'))sfx('click');var b=e.target.closest&&e.target.closest('[data-t]');if(b&&$('ov').hidden){tab=b.dataset.t;render();scrollTo(0,0)}});
 $('mute').onclick=function(){S.mute=!S.mute;save();tabs();if(!S.mute)sfx('flip')};
-document.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var c=e.target.closest&&e.target.closest('.card');
+document.addEventListener('pointermove',function(e){return;/* effet de pivot au survol retiré */var c=e.target.closest&&e.target.closest('.card');
  if(!c){var t=document.querySelector('.card.tilt');if(t){t.classList.remove('tilt');t.style.transform=''}return}
  var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
  c.classList.add('tilt');c.style.transform='perspective(700px) rotateY('+(x*16)+'deg) rotateX('+(-y*16)+'deg) scale(1.03)'});
@@ -2858,7 +2858,7 @@ try{new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.a
 <script>(function(){var cols=['#ff5a6e','#3ddc84','#ffd24a','#4db8ff'],g=document.getElementById('bulbs'),h='';for(var i=0;i<26;i++){var x=8+i*15.4,y=i%2?15:12;h+='<g class="bulb"><line x1="'+x+'" y1="'+(y-4)+'" x2="'+x+'" y2="'+(y-1)+'" stroke="#5c4fa3"/><ellipse cx="'+x+'" cy="'+(y+4)+'" rx="3.4" ry="5" fill="'+cols[i%4]+'"/></g>'}if(g)g.innerHTML=h;try{if(localStorage.getItem('el_nodeco')==='1')document.body.classList.remove('noel');if(localStorage.getItem('el_light')==='1')document.body.classList.add('light')}catch(e){}})();</script>
 <script>(function(){var cur=null,touchOn=false;
 function off(c){c.classList.remove('tilt');c.classList.add('tilt-out');c.style.removeProperty('--trx');c.style.removeProperty('--try');setTimeout(function(){c.classList.remove('tilt-out')},400)}
-function move(e){if(!document.documentElement.classList.contains('v2'))return;if(e.pointerType!=='mouse'&&!touchOn)return;var c=e.target.closest&&e.target.closest('.card,.ctile,.hs,.shop .pk,.tcard');if(c&&c.closest('.fc,.pitch,.slot'))c=null;if(cur&&cur!==c){off(cur);cur=null}if(!c)return;
+function move(e){return;/* effet de pivot au survol retiré */if(!document.documentElement.classList.contains('v2'))return;if(e.pointerType!=='mouse'&&!touchOn)return;var c=e.target.closest&&e.target.closest('.card,.ctile,.hs,.shop .pk,.tcard');if(c&&c.closest('.fc,.pitch,.slot'))c=null;if(cur&&cur!==c){off(cur);cur=null}if(!c)return;
  if(c.classList.contains('card')&&!c.querySelector('.v2glare')){var g=document.createElement('i');g.className='v2glare';c.appendChild(g)}
  var r=c.getBoundingClientRect(),x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));
  var k=c.classList.contains('card')?18:8;c.style.setProperty('--try',((x-.5)*k).toFixed(2)+'deg');c.style.setProperty('--trx',((.5-y)*k).toFixed(2)+'deg');c.style.setProperty('--gx',(x*100).toFixed(1)+'%');c.style.setProperty('--gy',(y*100).toFixed(1)+'%');
