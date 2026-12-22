@@ -718,7 +718,7 @@ body.light .nban,body.light .nban *{color:#fff}
 .over{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 .over #ok{position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30}
 </style>
-<link rel="stylesheet" href="v2.css?v=20261222v">
+<link rel="stylesheet" href="v2.css?v=20261222y">
 <script>try{if(localStorage.getItem('elv1')!=='1')document.documentElement.classList.add('v2')}catch(e){document.documentElement.classList.add('v2')}</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});try{var c=JSON.parse(localStorage.getItem('el_consent')||'null');if(c&&c.a&&Date.now()-c.t<34e9)gtag('consent','update',{analytics_storage:'granted'})}catch(e){}gtag('js',new Date());gtag('config','G-8D50N5DHNX');</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8D50N5DHNX"></script>
@@ -2649,16 +2649,20 @@ function CRED(){var k=CAS();return (k.cj||0)+(k.cc||0)}
 function GBAL(){return B()?CRED():(S.money||0)}
 function GCU(){return 'Coins'}
 function gcurBar(){return '<div class="gcur"><span>Jouer avec</span><button data-gcur="jet" class="'+(GCUR==='jet'?'on':'')+'"><i class="jt"></i> Jetons <b>'+fmt(S.jet||0)+'</b></button><button data-gcur="coin" class="'+(GCUR==='coin'?'on':'')+'"><i class="cn"></i> Coins <b>'+fmt(S.money||0)+'</b></button></div>'+adBtn()}
-function credBar(){var k=CAS(),t=(k.cj||0)+(k.cc||0),src=S.money||0,fr=k.free>0;
+var credPend=0;
+function credBar(){var k=CAS(),t=(k.cj||0)+(k.cc||0),src=S.money||0,fr=k.free>0;credPend=Math.min(credPend,src);
  return '<div class="crb"><div class="crv"><span>Ton crédit de jeu</span><b id="crv">'+fmt(t)+'</b><small id="crd">'+(t?'Coins prêts à jouer':'Mets des Coins pour jouer')+'</small></div>'+
   '<div class="cri"><div class="crs">Ajouter depuis ton porte-monnaie <b><i class="cn"></i> <span id="crsrc">'+fmt(src)+'</span></b></div>'+
-  '<div class="cra">'+[100,500,1000,5000].map(function(v){return '<button data-cra="'+v+'"'+(src<v?' disabled':'')+'>+'+fmt(v)+'</button>'}).join('')+'<button data-cra="all"'+(src<10?' disabled':'')+'>Tout</button></div></div>'+
+  '<div class="cra">'+[100,500,1000,5000].map(function(v){return '<button data-cra="'+v+'"'+(src-credPend<v?' disabled':'')+'>+'+fmt(v)+'</button>'}).join('')+'<button data-cra="all"'+(src<10?' disabled':'')+'>Tout</button></div>'+
+  '<div class="crp" id="crp">'+credPendH()+'</div></div>'+
   '<button class="crcash" id="crcash"'+(t&&!fr?'':' disabled')+'>Encaisser<small>'+(t?fmt(t):'—')+'</small></button></div>'+
   '<p class="crn">Mets une somme dans ton crédit, joue mise après mise, et encaisse quand tu veux : tout revient dans ton porte-monnaie.</p>'+adBtn()}
-function credAdd(v){if(netBusy)return;var src=S.money||0;if(v==='all')v=Math.min(src,1000000);v=Math.floor(v);if(v<10){toast('Pas assez de Coins');return}
+function credPendH(){return credPend?'<span>À ajouter : <b>'+fmt(credPend)+'</b> <i class="cn"></i></span><button class="crok" id="crok">Miser '+fmt(credPend)+'</button><button class="crx" id="crx" title="Annuler">✕</button>':'<span class="mut">Choisis un montant, puis touche « Miser »</span>'}
+function credPick(v){var src=S.money||0;credPend=v==='all'?Math.min(src,1000000):Math.min(src,credPend+v);csnd('tick');var p=$('crp');if(p)p.innerHTML=credPendH();[].forEach.call(document.querySelectorAll('[data-cra]'),function(x){if(x.dataset.cra!=='all')x.disabled=src-credPend<+x.dataset.cra})}
+function credAdd(v){if(netBusy)return;var src=S.money||0;if(v==='all')v=Math.min(src,1000000);v=Math.floor(v);if(v<10){toast('Pas assez de Coins');return}credPend=0;
  act({action:'casins',v:v,cur:'coin'}).then(function(r){setState(r.state);setPurse();jetBadge();csnd('coin');toast('+'+fmt(v)+' Coins dans ton crédit');render()}).catch(function(){})}
 function credCash(){if(netBusy||busy)return;act({action:'cascash'}).then(function(r){setState(r.state);setPurse();jetBadge();csnd('big');var fl=document.querySelector('.floor,.scrw');if(fl){rain(fl,30);party(fl,1200)}toast('Encaissé : '+fmt((r.cashed||0)+(r.cashedJet||0))+' Coins');render()}).catch(function(){})}
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-cra]');if(a&&!a.disabled){credAdd(a.dataset.cra==='all'?'all':+a.dataset.cra);return}var c=e.target.closest&&e.target.closest('#crcash');if(c&&!c.disabled){credCash();return}});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-cra]');if(a&&!a.disabled){credPick(a.dataset.cra==='all'?'all':+a.dataset.cra);return}var o=e.target.closest&&e.target.closest('#crok');if(o){credAdd(credPend);return}var x=e.target.closest&&e.target.closest('#crx');if(x){credPend=0;var p=$('crp');if(p)p.innerHTML=credPendH();gcurSync();return}var c=e.target.closest&&e.target.closest('#crcash');if(c&&!c.disabled){credCash();return}});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-gcur]');if(!b||busy)return;GCUR=b.dataset.gcur;try{localStorage.setItem('el_gcur',GCUR)}catch(x){}render()});
 function gainC(t){S.money+=t}
 function SCUR(){return CUR}
@@ -2681,7 +2685,7 @@ function adBeta(){$('abody').innerHTML='<div class="panel betap"><h3>🧪 Test M
   '<div class="betast'+(on?' on':'')+'">'+(on?'● Mode test ACTIVÉ':'○ Mode test désactivé')+'</div><button class="btn '+(on?'':'gold')+'" id="betab">'+(on?'Désactiver le mode test':'Activer le mode test')+'</button></div>'+
   '<div class="panel"><h3>Ce qui est en test</h3><ul class="betal">'+BETA_LIST.map(function(x){return '<li><b>'+x[0]+'</b><span>'+x[1]+'</span></li>'}).join('')+'</ul></div>';
  $('betab').onclick=function(){this.disabled=true;act({action:'setbeta',on:!on}).then(function(r){if(r.state)setState(r.state);else S.beta=r.beta;toast(S.beta?'🧪 Mode test activé':'Mode test désactivé');render()}).catch(function(){})}}
-function gcurSync(j,m){if(!S)return;j=j==null?(S.jet||0):j;m=m==null?(S.money||0):m;var a=document.querySelector('[data-gcur="jet"] b'),c=document.querySelector('[data-gcur="coin"] b');if(a)a.textContent=fmt(j);if(c)c.textContent=fmt(m);var jb=$('jetb');if(jb)jb.remove();var cv=$('crv');if(cv&&B()){var k=CAS(),cj=k.cj||0,cc=k.cc||0,t=cj+cc;cv.textContent=fmt(t);var cd=$('crd');if(cd)cd.textContent=t?'Coins prêts à jouer':'Mets des Coins pour jouer';var cs=$('crsrc');if(cs)cs.textContent=fmt(m);var cb=$('crcash');if(cb){cb.disabled=!t||k.free>0||busy;cb.innerHTML='Encaisser<small>'+(t?fmt(t):'—')+'</small>'}var src=m;[].forEach.call(document.querySelectorAll('[data-cra]'),function(x){x.disabled=x.dataset.cra==='all'?src<10:src<+x.dataset.cra})}}
+function gcurSync(j,m){if(!S)return;j=j==null?(S.jet||0):j;m=m==null?(S.money||0):m;var a=document.querySelector('[data-gcur="jet"] b'),c=document.querySelector('[data-gcur="coin"] b');if(a)a.textContent=fmt(j);if(c)c.textContent=fmt(m);var jb=$('jetb');if(jb)jb.remove();var cv=$('crv');if(cv&&B()){var k=CAS(),cj=k.cj||0,cc=k.cc||0,t=cj+cc;cv.textContent=fmt(t);var cd=$('crd');if(cd)cd.textContent=t?'Coins prêts à jouer':'Mets des Coins pour jouer';var cs=$('crsrc');if(cs)cs.textContent=fmt(m);var cb=$('crcash');if(cb){cb.disabled=!t||k.free>0||busy;cb.innerHTML='Encaisser<small>'+(t?fmt(t):'—')+'</small>'}var src=m;[].forEach.call(document.querySelectorAll('[data-cra]'),function(x){x.disabled=x.dataset.cra==='all'?src<10:src-credPend<+x.dataset.cra})}}
 function jetBadge(){gcurSync();var j=$('jetb');if(j)j.remove()}
 function homeQuick(){return '';var T=[['📦','Ouvrir un pack','pack'],['🃏','Ma collection','col'],['💰','Marché','mk'],['🎡','Roue des runs','code'],['🎰','Machine à sous','slot'],['<i class="jt"></i>','Carte à gratter','scr'],['🏆','Classement','rank'],['🎯','Missions','miss']];
  return '<div class="hq">'+T.map(function(x){return '<button class="hqb" data-hq="'+x[2]+'"><span>'+x[0]+'</span><b>'+x[1]+'</b></button>'}).join('')+'</div>'}
@@ -2831,10 +2835,10 @@ function homeBeta(){if(!B())return;var m=$('main');if(!m)return;
   ['jeu','#27b4ff',IC.jeu,'Jeux','Machine à sous et carte à gratter','Jouer'],
   ['col','#3ddc84',IC.col,'Ma collection',own+' / '+tot+' cartes trouvées','Ouvrir']];
  var h='<section class="htoday"><h2>Aujourd\'hui</h2><div class="htg">'+T.map(function(t){return '<button class="htc'+(t[0]==='miss'&&mc?' hot':'')+'" data-hq="'+t[0]+'" style="--hc:'+t[1]+'"><span class="hti"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+t[2]+'</svg></span><span class="htx"><b>'+t[3]+'</b><span>'+t[4]+'</span></span><span class="htb">'+t[5]+' ›</span>'+(t[0]==='miss'&&mc?'<i class="htn">'+mc+'</i>':'')+'</button>'}).join('')+'</div></section>';
- if(dupValue()||dupByRar().some(Boolean))h+='<section class="hdup"><h2>Tes doublons</h2>'+dupBarH(true)+'</section>';
+ h+='<section class="hdup"><h2>Tes doublons</h2>'+dupBarH(true)+'</section>';
  var hx=m.querySelector('.hx');if(hx)hx.insertAdjacentHTML('afterend',h);else m.insertAdjacentHTML('afterbegin',h);
  var sa=m.querySelector('.hdup #sellall');if(sa)sa.onclick=function(){quickSellAll()};var qb=m.querySelector('.hdup #qsb');if(qb)qb.onclick=function(){qsMode=true;qsSel={};tab='col';colSub='col';render();scrollTo(0,0)};bindEx()}
-function dupBarH(home){var v=dupValue(),n=dupCount(),any=dupByRar().some(Boolean);return '<div class="dupbar'+(v||any?'':' none')+'"><div class="dupi"><i class="cn"></i><div><b>'+(v?n+' doublon'+(n>1?'s':'')+' à revendre':any?'Aucune rareté choisie':'Aucun doublon')+'</b><span>'+(v?'+'+fmt(v)+' '+SCUR()+' · une copie de chaque carte est gardée':'Ouvre des packs pour en obtenir')+'</span></div></div><div class="dupa"><button class="btn dupgo" id="sellall"'+(v?'':' disabled')+'>'+(exRar.length?'Vendre la sélection':'Tout vendre')+'</button><button class="btn qsbtn" id="qsb">'+(home?'Choisir les cartes ›':(qsMode?'Quitter':'Choisir les cartes'))+'</button></div>'+dupChips()+'</div>'}
+function dupBarH(home){var v=dupValue(),n=dupCount(),any=dupByRar().some(Boolean);return '<div class="dupbar'+(v||any||home?'':' none')+'"><div class="dupi"><i class="cn"></i><div><b>'+(v?n+' doublon'+(n>1?'s':'')+' à revendre':any?'Aucune rareté choisie':'Aucun doublon')+'</b><span>'+(v?'+'+fmt(v)+' '+SCUR()+' · une copie de chaque carte est gardée':'Ouvre des packs pour en obtenir')+'</span></div></div><div class="dupa"><button class="btn dupgo" id="sellall"'+(v?'':' disabled')+'>'+(exRar.length?'Vendre la sélection':'Tout vendre')+'</button><button class="btn qsbtn" id="qsb">'+(home?'Choisir les cartes ›':(qsMode?'Quitter':'Choisir les cartes'))+'</button></div>'+dupChips()+'</div>'}
 
 /* ---------- mode test : salle des jeux ---------- */
 var GART={

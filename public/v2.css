@@ -2027,3 +2027,11 @@ html.v2 .wallet .purse::before{width:19px;height:19px}
 .crn{width:min(1060px,100%);margin:0 auto 10px;text-align:center;font-size:12.5px;color:#9aa7c7}
 .scrside .crb{grid-template-columns:1fr;width:100%;gap:10px}.scrside .crv{min-width:0}.scrside .crcash{width:100%}.scrside .crn{width:100%;text-align:left}
 @media(max-width:760px){.crb{grid-template-columns:1fr;gap:10px}.crv{min-width:0}.crcash{width:100%}}
+.crp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:40px;font-size:14px;color:#fff}
+.crp .mut{font-size:12.5px;color:#9aa7c7}
+.crp b{font:900 18px var(--fd,system-ui);color:#ffe08a}
+.crok{padding:10px 18px;border-radius:12px;border:0;background:linear-gradient(180deg,#ffe066,#ffb020);color:#2a1700;font:900 15px var(--fd,system-ui);text-transform:uppercase;box-shadow:0 4px 0 #a86a00;cursor:pointer;animation:tkpulse 1.6s ease-in-out infinite}
+.crok:active{transform:translateY(3px);box-shadow:0 1px 0 #a86a00}
+.crx{width:34px;height:34px;border-radius:50%;border:1px solid #ffffff33;background:#ffffff0d;color:#c3cdee;cursor:pointer}
+.slotb .crb{grid-template-columns:1fr;width:min(460px,100%);gap:10px}.slotb .crv{min-width:0}.slotb .crcash{width:100%}.slotb .crn{width:min(460px,100%)}
+.cra{flex-wrap:nowrap}.cra button{flex:1 1 0;min-width:0;padding:9px 4px;white-space:nowrap}@media(max-width:400px){.cra button{font-size:12px}}
