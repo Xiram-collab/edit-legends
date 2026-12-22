@@ -1988,3 +1988,15 @@ html.v2 .wallet .purse::before{width:19px;height:19px}
 .wallet .jetb b{font:inherit;color:#fff}
 @media(max-width:640px){.wallet{padding:3px 10px 3px 6px;min-width:0;border-radius:13px}html.v2 .wallet .purse,.wallet .jetb{font-size:14px;gap:5px}html.v2 .wallet .purse::before,.wallet .jetb .jt{width:16px;height:16px}}
 .wallet .jetb .jtl{margin-left:-2px}
+/* doublons : choix des raretés à vendre */
+.dupbar{flex-wrap:wrap}
+.dupr{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid #ffffff14}
+.duprl{font-size:12.5px;font-weight:800;color:#9aa7c7;margin-right:4px}
+.dupc{display:inline-flex;align-items:center;gap:6px;padding:6px 10px 6px 6px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);background:#ffffff08;color:#9aa7c7;font-weight:800;font-size:13px;cursor:pointer;transition:.15s}
+.dupc i{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);color:#14081f}
+.dupc b{padding:1px 7px;border-radius:999px;background:#ffffff14;color:#fff;font-size:12px}
+.dupc.on{background:color-mix(in srgb,var(--c) 20%,transparent);border-color:var(--c);color:#fff}
+.dupc.on i{background:var(--c);border-color:var(--c)}
+.dupc.zero{opacity:.45}
+.dupc:hover{transform:translateY(-1px)}
+@media(max-width:600px){.dupc{font-size:12px;padding:5px 8px 5px 5px}.duprl{flex-basis:100%}}
