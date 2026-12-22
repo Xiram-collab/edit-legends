@@ -48,7 +48,8 @@ let n = 0; const ok = (name) => { n++; console.log('ok  ' + name); };
   // revente
   await call('tokA', { action: 'admin', a: 'call' }); await call('tokA', { action: 'admin', a: 'call' });
   const before = (await call('tokA', { action: 'me' })).json.state.money;
-  r = await call('tokA', { action: 'sell', all: true }); assert.ok(r.json.gain > 0); assert.strictEqual(r.json.state.money, before + r.json.gain); ok('vente des doublons');
+  const jb = (await call('tokA', { action: 'me' })).json.state.jet || 0;
+  r = await call('tokA', { action: 'sell', all: true }); assert.ok(r.json.gain > 0); assert.strictEqual(r.json.state.money, before); assert.strictEqual(r.json.state.jet, jb + r.json.gain); ok('vente des doublons : des jetons, pas de Coins');
   r = await call('tokA', { action: 'sell', i: 0 }); assert.strictEqual(r.status, 400); ok('vente sans doublon refusée');
 
   // simultanéité : 12 ouvertures en même temps avec 3 packs en stock -> exactement 3 réussies

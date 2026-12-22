@@ -23,17 +23,17 @@ const me = async (t) => (await h(t, { action: 'me' })).json;
   S = (await me('tokA')).state;
   assert.strictEqual(S.money, m0); assert.ok((S.jet || 0) > j0); ok('mode test : vendre les doublons donne des jetons, pas de Coins (' + (S.jet - j0) + ' jetons)');
   const jet = S.jet;
-  r = await h('tokA', { action: 'casins', v: 10 }); assert.strictEqual(r.status, 200);
-  S = (await me('tokA')).state; assert.strictEqual(S.jet, jet - 10); assert.strictEqual(S.money, m0); ok('la machine à sous se remplit avec des jetons');
+  r = await h('tokA', { action: 'casspin', b: 10 }); assert.strictEqual(r.status, 200, JSON.stringify(r.json));
+  S = (await me('tokA')).state; assert.strictEqual(S.jet, jet - 10); ok('la machine à sous se paie en jetons');
   assert.strictEqual(K.multH(K.cfgOf(), [2, 2, 7]), K.cfgOf().T2[2] * 2); assert.strictEqual(K.multH(K.cfgOf(), [7, 3, 7]), 5); assert.strictEqual(K.multH(K.cfgOf(), [7, 7, 7]), 50); ok('Holo : 1 Holo double la paire, 2 Holos x5, 3 Holos x50');
   if (S.jet >= 20) { r = await h('tokA', { action: 'scratch', c: 20 }); assert.strictEqual(r.status, 200, JSON.stringify(r.json)); const g = r.json.grid || (r.json.result && r.json.result.grid);
     ok('ticket à gratter : grille de ' + (g ? g.length : '?') + ' cases'); }
-  // un joueur normal : rien ne change
+  // tous les joueurs ont la nouvelle version
   await h('tokA', { action: 'apact', id: 'B', a: 'wp', i: 0, v: 20 }).catch(() => {});
   await h('tokB', { action: 'openall' });
-  S = (await me('tokB')).state; const b0 = S.money;
-  await h('tokB', { action: 'sell', all: true }); S = (await me('tokB')).state;
-  assert.ok(S.money >= b0 && !S.jet); ok('joueur normal : la vente donne toujours des Coins');
-  r = await h('tokB', { action: 'scratch', c: 20 }); assert.ok(r.status >= 400); ok('joueur normal : pas de ticket à gratter');
+  S = (await me('tokB')).state; const b0 = S.money, bj = S.jet || 0;
+  r = await h('tokB', { action: 'sell', all: true }); S = (await me('tokB')).state;
+  assert.strictEqual(S.money, b0); assert.ok((S.jet || 0) > bj); ok('tous les joueurs : vendre des doublons donne des jetons');
+  r = await h('tokB', { action: 'scratch', c: 20 }); assert.strictEqual(r.status, 200, JSON.stringify(r.json)); ok('tous les joueurs : ticket à gratter disponible');
   console.log(n + ' OK');
 })().catch((e) => { console.log('ECHEC', e.message); process.exit(1); });

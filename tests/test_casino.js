@@ -28,30 +28,34 @@ const me = async (tok) => (await call(tok, { action: 'me' })).json;
   ok('machine à sous : ~' + Math.round(lo * 1000) / 10 + ' % rendu, le même pour toutes les mises');
   assert.strictEqual(K.mult(cf, [6, 6, 2]), 1.5); assert.strictEqual(K.mult(cf, [5, 5, 5]), 150); assert.strictEqual(K.mult(cf, [1, 1, 4]), 1.3); assert.strictEqual(K.mult(cf, [0, 3, 5]), 0); ok('combinaisons : 2 trèfles ×1,5, 3 Mythiques ×150, paire, rien');
 
-  // ---------- machine à sous ----------
-  let r = await call('tokB', { action: 'casspin', b: 10 }); assert.strictEqual(r.status, 400); ok('pas de tour sans crédits');
-  r = await call('tokB', { action: 'casins', v: 999999 }); assert.strictEqual(r.status, 400); ok('on ne peut pas insérer plus que son solde');
-  r = await call('tokB', { action: 'casins', v: 500 }); assert.strictEqual(r.status, 200); assert.strictEqual(r.json.state.money, m0 - 500); assert.strictEqual(r.json.cred, 500); ok('insertion : les Coins passent dans la machine');
+  // ---------- machine à sous (chaque tour se paie en jetons ou en Coins, gains en Coins) ----------
+  db.saves.get('B').data.jet = 0;
+  let r = await call('tokB', { action: 'casspin', b: 10 }); assert.strictEqual(r.status, 400); ok('pas de tour sans jetons');
+  r = await call('tokB', { action: 'casins', v: 500 }); assert.strictEqual(r.status, 400); ok('plus d\'insertion : chaque tour se paie directement');
+  db.saves.get('B').data.jet = 600;
   r = await call('tokB', { action: 'casspin', b: 7 }); assert.strictEqual(r.status, 400); ok('mise inconnue refusée');
-  r = await call('tokB', { action: 'casspin', b: 1000 }); assert.strictEqual(r.status, 400); ok('mise plus grande que les crédits refusée');
+  r = await call('tokB', { action: 'casspin', b: 1000 }); assert.strictEqual(r.status, 400); ok('mise plus grande que les jetons refusée');
   let spins = 0, wins = 0;
   for (let k = 0; k < 40; k++) {
+    const cs = db.saves.get('B').data.cas; if (cs && cs.free) cs.free = 0;
+    const j1 = (await me('tokB')).state.jet, mo = (await me('tokB')).state.money;
     r = await call('tokB', { action: 'casspin', b: 10 });
     if (r.status !== 200) break;
     spins++; assert.strictEqual(r.json.res.length, 3); if (r.json.gain) wins++;
-    assert.strictEqual(r.json.state.cas.cred, r.json.cred);
+    if (!r.json.wasFree) { assert.strictEqual(r.json.state.jet, j1 - 10); assert.strictEqual(r.json.state.money, mo + r.json.gain); }
+    assert.ok(!r.json.state.cas.cred);
   }
-  assert.ok(spins >= 30); ok(spins + ' tours joués côté serveur, ' + wins + ' gagnants');
+  assert.ok(spins >= 30); ok(spins + ' tours joués en jetons, ' + wins + ' gagnants, gains versés en Coins');
+  { const mo = (await me('tokB')).state.money, j1 = (await me('tokB')).state.jet; db.saves.get('B').data.cas.free = 0;
+    r = await call('tokB', { action: 'casspin', b: 10, cur: 'coin' }); assert.strictEqual(r.status, 200); assert.strictEqual(r.json.state.jet, j1); assert.strictEqual(r.json.state.money, mo - 10 + r.json.gain); ok('on peut aussi jouer avec ses Coins'); }
   // tours gratuits forcés
   db.saves.get('B').data.cas.free = 2; db.saves.get('B').data.cas.fbet = 50;
-  const c0 = (await me('tokB')).state.cas.cred;
-  r = await call('tokB', { action: 'cascash' }); assert.strictEqual(r.status, 400); ok('pas d\'encaissement pendant les tours gratuits');
-  r = await call('tokB', { action: 'casspin', b: 10 }); assert.strictEqual(r.status, 200); assert.strictEqual(r.json.bet, 50); assert.ok(r.json.wasFree); assert.ok(r.json.cred >= c0); ok('tour gratuit : joué à la mise gagnée, ne coûte rien');
-  await call('tokB', { action: 'casspin', b: 10 });
-  db.saves.get('B').data.cas.free = 0;   // un tour gratuit peut en redonner (3 trèfles) : on les retire pour tester l'encaissement
-  const cr = (await me('tokB')).state.cas.cred, mb = (await me('tokB')).state.money;
-  r = await call('tokB', { action: 'cascash' }); assert.strictEqual(r.status, 200); assert.strictEqual(r.json.state.money, mb + cr); assert.strictEqual(r.json.state.cas.cred, 0); ok('encaisser : les crédits reviennent dans le porte-monnaie');
+  { const j1 = (await me('tokB')).state.jet; r = await call('tokB', { action: 'casspin', b: 10 }); assert.strictEqual(r.status, 200); assert.strictEqual(r.json.bet, 50); assert.ok(r.json.wasFree); assert.strictEqual(r.json.state.jet, j1); ok('tour gratuit : joué à la mise gagnée, ne coûte rien'); }
+  db.saves.get('B').data.cas.free = 0;
+  // anciens crédits restés dans la machine : rendus en Coins
+  db.saves.get('B').data.cas.cred = 77; { const mo = db.saves.get('B').data.money; S = (await me('tokB')).state; assert.strictEqual(S.cas.cred, 0); assert.strictEqual(S.money, mo + 77); ok('les anciens crédits de la machine reviennent dans le porte-monnaie'); }
   // tricher en envoyant un faux résultat ne sert à rien
+  db.saves.get('B').data.jet = 0;
   r = await call('tokB', { action: 'casspin', b: 10, res: [5, 5, 5], gain: 99999 }); assert.strictEqual(r.status, 400); ok('un faux résultat envoyé par la page est ignoré');
 
   // ---------- plus ou moins ----------
@@ -75,8 +79,8 @@ const me = async (tok) => (await call(tok, { action: 'me' })).json;
   r = await call('tokB', { action: 'adclaim' }); assert.strictEqual(r.status, 400); ok('pas de Coins sans lancer les pubs');
   r = await call('tokB', { action: 'adstart' }); assert.strictEqual(r.status, 200);
   clock += 3000; r = await call('tokB', { action: 'adclaim' }); assert.strictEqual(r.status, 400); ok('pubs pas regardées jusqu\'au bout : refusé');
-  for (let k = 0; k < 5; k++) { if (k) await call('tokB', { action: 'adstart' }); clock += 15000; const ma = (await me('tokB')).state.money; r = await call('tokB', { action: 'adclaim' }); assert.strictEqual(r.status, 200); assert.strictEqual(r.json.state.money, ma + 100); }
-  r = await call('tokB', { action: 'adstart' }); assert.strictEqual(r.status, 400); ok('pubs : +100 Coins, 5 fois par jour maximum');
+  for (let k = 0; k < 5; k++) { if (k) await call('tokB', { action: 'adstart' }); clock += 15000; const ma = (await me('tokB')).state.jet || 0; r = await call('tokB', { action: 'adclaim' }); assert.strictEqual(r.status, 200); assert.strictEqual(r.json.state.jet, ma + 100); }
+  r = await call('tokB', { action: 'adstart' }); assert.strictEqual(r.status, 400); ok('pubs : +100 jetons, 5 fois par jour maximum');
   clock += 86400000; r = await call('tokB', { action: 'adstart' }); assert.strictEqual(r.status, 200); ok('pubs : nouveau jour, compteur remis à zéro');
 
   r = await call('tokB', { action: 'acasino' }); assert.strictEqual(r.status, 403);

@@ -189,11 +189,11 @@ function pageGuide(list) {
     '<h2 id="holo">Les cartes Holo</h2>' +
     '<p>Chaque carte tirée a une chance d\'être <b>Holo</b>. Une carte Holo a un effet brillant arc-en-ciel et elle est marquée d\'une étoile ✨ dans ta collection. Plus une carte est rare, plus sa chance d\'être Holo est grande : ' +
     [0, 1, 2, 3, 4, 5].map((r) => RAR[r][0].toLowerCase() + ' ' + H[r] + ' %').join(', ') + '.</p>' +
-    '<p>La version Holo compte comme une carte à part : avoir une carte en normale <i>et</i> en Holo rapporte deux fois ses points au classement. Une Holo se revend aussi deux fois plus cher qu\'une carte normale. Compléter sa collection Holo est le vrai défi des joueurs les plus investis.</p>' +
+    '<p>La version Holo compte comme une carte à part : avoir une carte en normale <i>et</i> en Holo rapporte deux fois ses points au classement. Compléter sa collection Holo est le vrai défi des joueurs les plus investis.</p>' +
 
-    '<h2 id="doublons">Doublons et Coins</h2>' +
-    '<p>Tu vas vite tomber sur des cartes que tu as déjà. Ces <b>doublons</b> ne rapportent pas de points supplémentaires, mais tu peux les revendre contre des <b>Coins</b>, la monnaie du jeu. Le bouton « Tout vendre » de la collection revend en un clic tous tes doublons en gardant un exemplaire de chaque carte ; tu peux aussi choisir carte par carte.</p>' +
-    '<p>Les Coins servent à acheter des packs à rareté garantie dans la boutique ou des cartes sur le marché. Une carte se revend selon sa rareté, de ' + C.RAR[0].v + ' Coins pour une Commune à ' + num(C.RAR[5].v) + ' Coins pour une Mythique.</p>' +
+    '<h2 id="doublons">Doublons, jetons et Coins</h2>' +
+    '<p>Tu vas vite tomber sur des cartes que tu as déjà. Ces <b>doublons</b> ne rapportent pas de points supplémentaires, mais tu peux les convertir en <b>jetons</b>. Le bouton « Tout vendre » de la collection convertit en un clic tous tes doublons en gardant un exemplaire de chaque carte ; tu peux aussi choisir carte par carte. Les jetons servent à jouer dans l\'onglet <b>Jeux</b> : la machine à sous (avec son symbole Holo qui multiplie les gains) et la carte à gratter, où trois cartes de la même rareté font gagner jusqu\'à cent fois la mise. Tous les gains sont versés en <b>Coins</b>, la monnaie du jeu, et chaque jeu peut aussi se jouer directement avec ses Coins.</p>' +
+    '<p>Les Coins servent à acheter des packs à rareté garantie dans la boutique ou des cartes sur le marché. Un doublon rapporte selon sa rareté, de ' + C.RAR[0].v + ' jetons pour une Commune à ' + num(C.RAR[5].v) + ' jetons pour une Mythique. Tu peux aussi vendre une carte à un autre joueur sur le marché, contre des Coins.</p>' +
 
     '<h2 id="boutique">Les packs garantis</h2>' +
     '<p>Sur l\'accueil, tu peux acheter des packs avec tes Coins. Ils contiennent eux aussi 5 cartes, mais la cinquième est garantie d\'une rareté minimale :</p><ul>' +
@@ -223,7 +223,7 @@ function pageGuide(list) {
 
     '<h2 id="conseils">Conseils pour progresser</h2><ul>' +
     '<li><b>Connecte-toi souvent</b> : le pack gratuit horaire est ta principale source de cartes, et le stock est limité.</li>' +
-    '<li><b>Revends tes doublons</b> régulièrement pour accumuler des Coins, mais garde un œil sur tes Holo : elles valent double.</li>' +
+    '<li><b>Convertis tes doublons</b> en jetons et tente ta chance dans l\'onglet Jeux : chaque gain te rapporte des Coins.</li>' +
     '<li><b>Vise les packs garantis</b> quand il ne te reste que des cartes rares à trouver : un pack Épique+ est plus efficace que dix packs normaux pour compléter les Épiques.</li>' +
     '<li><b>Surveille le marché</b> pour les dernières cartes manquantes, plutôt que d\'espérer les tirer.</li>' +
     '<li><b>Fais tes missions</b> chaque jour : elles rapportent des packs sans rien dépenser.</li>' +
@@ -237,7 +237,7 @@ function pageGuide(list) {
     '<h3>Mes cartes peuvent-elles disparaître ?</h3><p>Non, ta collection est enregistrée sur ton compte. Seule la vente d\'une carte la retire de ta collection.</p>';
   return layout({
     path: '/guide', title: 'Guide du jeu Edit Legends : packs, raretés, Holo, marché et classement',
-    desc: 'Comment jouer à Edit Legends, le jeu de cartes gratuit de la scène Fortnite : packs, six raretés, cartes Holo, revente des doublons, marché, missions, classement et parrainage.',
+    desc: 'Comment jouer à Edit Legends, le jeu de cartes gratuit de la scène Fortnite : packs, six raretés, cartes Holo, doublons et jetons, jeux, marché, missions, classement et parrainage.',
     ld: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
       ['Edit Legends est-il gratuit ?', 'Oui. Tout le jeu est gratuit : les packs s\'obtiennent avec le temps, les missions et les Coins gagnés en jouant.'],
       ['Faut-il un compte Fortnite ?', 'Non. Il faut seulement un compte Discord ou Google pour se connecter. Le jeu n\'est pas affilié à Epic Games.'],
@@ -317,6 +317,7 @@ function pageActus(list) {
     '<h1>Nouveautés d\'Edit Legends</h1>' +
     '<p class="lead">Le jeu évolue en continu : nouvelles cartes à chaque mise à jour, nouvelles fonctionnalités et événements. Cette page résume les changements les plus importants.</p>' +
     '<h2>Décembre 2026</h2>' +
+    '<h3>Nouvel onglet Jeux et jetons</h3><p>Les doublons se convertissent maintenant en jetons, à jouer dans le nouvel onglet Jeux : la machine à sous gagne un symbole Holo (un Holo double la paire, deux Holos font ×5, trois Holos ×50) et une carte à gratter arrive, avec de vrais grattages et des gains jusqu\'à ×100. Les gains sont versés en Coins, et chaque jeu se joue aussi en Coins. Les pubs donnent désormais 100 jetons. Le plus ou moins quitte le jeu.</p><h3>Nouveau design</h3><p>Navigation repensée avec six onglets clairs, nouvel accueil, classeur de collection dont on tourne les pages, marché simplifié avec un grand panneau pour mettre une carte en vente, et nouvelles animations pour les cartes Légendaires et Mythiques.</p>' +
     '<h3>Mise à jour 1.6 : les cartes du jury</h3><p>19 nouvelles cartes choisies par le jury rejoignent la collection. Elles portent le badge « nouveau » et arrivent avec leurs propres titres (Pionnier 1.6, Légendaires 1.6, Mythiques 1.6, Reflets 1.6, Maître de la 1.6) et une nouvelle mission à paliers « Nouveautés 1.6 » qui rapporte des packs.</p>' +
     '<h3>Calendrier de l\'Avent</h3><p>Du 1er au 24 décembre, une case s\'ouvre chaque jour avec un cadeau : packs, cartes, Coins ou tours de roue gratuits.</p>' +
     '<h3>Connexion avec Google</h3><p>En plus de Discord, on peut maintenant créer son compte avec Google. À l\'inscription, on choisit son pseudo et son logo, et on peut entrer le code de parrainage d\'un ami.</p>' +
