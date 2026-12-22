@@ -718,7 +718,7 @@ body.light .nban,body.light .nban *{color:#fff}
 .over{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 .over #ok{position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30}
 </style>
-<link rel="stylesheet" href="v2.css?v=20261222n">
+<link rel="stylesheet" href="v2.css?v=20261222p">
 <script>try{if(localStorage.getItem('elv1')!=='1')document.documentElement.classList.add('v2')}catch(e){document.documentElement.classList.add('v2')}</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});try{var c=JSON.parse(localStorage.getItem('el_consent')||'null');if(c&&c.a&&Date.now()-c.t<34e9)gtag('consent','update',{analytics_storage:'granted'})}catch(e){}gtag('js',new Date());gtag('config','G-8D50N5DHNX');</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8D50N5DHNX"></script>
@@ -2632,7 +2632,7 @@ function B(){return !!S}
 var GCUR=(function(){try{return localStorage.getItem('el_gcur')==='coin'?'coin':'jet'}catch(e){return 'jet'}})();
 function GBAL(){return GCUR==='coin'?(S.money||0):(S.jet||0)}
 function GCU(){return GCUR==='coin'?'Coins':'jetons'}
-function gcurBar(){return '<div class="gcur"><span>Jouer avec</span><button data-gcur="jet" class="'+(GCUR==='jet'?'on':'')+'">🎟 Jetons <b>'+fmt(S.jet||0)+'</b></button><button data-gcur="coin" class="'+(GCUR==='coin'?'on':'')+'"><i class="cn"></i> Coins <b>'+fmt(S.money||0)+'</b></button></div>'+adBtn()}
+function gcurBar(){return '<div class="gcur"><span>Jouer avec</span><button data-gcur="jet" class="'+(GCUR==='jet'?'on':'')+'"><i class="jt"></i> Jetons <b>'+fmt(S.jet||0)+'</b></button><button data-gcur="coin" class="'+(GCUR==='coin'?'on':'')+'"><i class="cn"></i> Coins <b>'+fmt(S.money||0)+'</b></button></div>'+adBtn()}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-gcur]');if(!b||busy)return;GCUR=b.dataset.gcur;try{localStorage.setItem('el_gcur',GCUR)}catch(x){}render()});
 function gainC(t){if(B())S.jet=(S.jet||0)+t;else S.money+=t}
 function SCUR(){return B()?'jetons':CUR}
@@ -2655,9 +2655,9 @@ function adBeta(){$('abody').innerHTML='<div class="panel betap"><h3>🧪 Test M
   '<div class="betast'+(on?' on':'')+'">'+(on?'● Mode test ACTIVÉ':'○ Mode test désactivé')+'</div><button class="btn '+(on?'':'gold')+'" id="betab">'+(on?'Désactiver le mode test':'Activer le mode test')+'</button></div>'+
   '<div class="panel"><h3>Ce qui est en test</h3><ul class="betal">'+BETA_LIST.map(function(x){return '<li><b>'+x[0]+'</b><span>'+x[1]+'</span></li>'}).join('')+'</ul><p class="mut sm" style="margin-top:10px">⚠ En mode test, les doublons que tu vends deviennent des jetons sur ton vrai compte, et tu peux encaisser les gains de la machine à sous et des tickets.</p></div>';
  $('betab').onclick=function(){this.disabled=true;act({action:'setbeta',on:!on}).then(function(r){if(r.state)setState(r.state);else S.beta=r.beta;toast(S.beta?'🧪 Mode test activé':'Mode test désactivé');render()}).catch(function(){})}}
-function gcurSync(j,m){if(!S)return;j=j==null?(S.jet||0):j;m=m==null?(S.money||0):m;var a=document.querySelector('[data-gcur="jet"] b'),c=document.querySelector('[data-gcur="coin"] b');if(a)a.textContent=fmt(j);if(c)c.textContent=fmt(m);var jb=$('jetb');if(jb&&B())jb.innerHTML='🎟 <b>'+fmt(j)+'</b>'}
-function jetBadge(){gcurSync();var p=$('purse');if(!p)return;var j=$('jetb');if(!B()){if(j)j.remove();return}if(!j){j=document.createElement('span');j.id='jetb';j.className='jetb';j.title='Jetons de jeu (tes doublons convertis)';p.parentNode.insertBefore(j,p.nextSibling)}j.innerHTML='🎟 <b>'+fmt(S.jet||0)+'</b>'}
-function homeQuick(){return '';var T=[['📦','Ouvrir un pack','pack'],['🃏','Ma collection','col'],['💰','Marché','mk'],['🎡','Roue des runs','code'],['🎰','Machine à sous','slot'],['🎟','Carte à gratter','scr'],['🏆','Classement','rank'],['🎯','Missions','miss']];
+function gcurSync(j,m){if(!S)return;j=j==null?(S.jet||0):j;m=m==null?(S.money||0):m;var a=document.querySelector('[data-gcur="jet"] b'),c=document.querySelector('[data-gcur="coin"] b');if(a)a.textContent=fmt(j);if(c)c.textContent=fmt(m);var jb=$('jetb');if(jb&&B())jb.innerHTML='<i class="jt"></i><b>'+fmt(j)+'</b><span class="jtl">jetons</span>'}
+function jetBadge(){gcurSync();var p=$('purse');if(!p)return;var j=$('jetb');if(!B()){if(j)j.remove();return}if(!j){var w=p.parentNode;if(!w.classList.contains('wallet')){w=document.createElement('div');w.className='wallet';p.parentNode.insertBefore(w,p);w.appendChild(p)}j=document.createElement('span');j.id='jetb';j.className='jetb';j.title='Jetons de jeu (tes doublons convertis)';w.appendChild(j)}j.innerHTML='<i class="jt"></i><b>'+fmt(S.jet||0)+'</b><span class="jtl">jetons</span>'}
+function homeQuick(){return '';var T=[['📦','Ouvrir un pack','pack'],['🃏','Ma collection','col'],['💰','Marché','mk'],['🎡','Roue des runs','code'],['🎰','Machine à sous','slot'],['<i class="jt"></i>','Carte à gratter','scr'],['🏆','Classement','rank'],['🎯','Missions','miss']];
  return '<div class="hq">'+T.map(function(x){return '<button class="hqb" data-hq="'+x[2]+'"><span>'+x[0]+'</span><b>'+x[1]+'</b></button>'}).join('')+'</div>'}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-hq]');if(!b)return;var t=b.dataset.hq;if(t==='pack'){var g=$('hgo');if(g){g.scrollIntoView({behavior:'smooth',block:'center'})}return}tab=t;render();window.scrollTo(0,0)});
 /* Mythique : écran noir, battements, éclairs */
@@ -2671,7 +2671,7 @@ function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);
 var scrCost=50,scrCur=null;
 function scrCellH(k){if(!scrCur)return '<div class="scell"><div class="sempty"></div></div>';var r=scrCur.grid[k];if(!scrCur.pick)scrCur.pick={};if(scrCur.pick[k]==null){if(!CPOOL)CPOOL=cpool();var L=CPOOL[r];scrCur.pick[k]=L&&L.length?crnd(L):-1}
  var id=scrCur.pick[k];return '<div class="scell" data-sk="'+k+'" style="--c:'+HEX[r]+'">'+(id>=0?cardHTML(id):'')+'<b class="srar">'+RAR[r].n+'</b></div>'}
-function rScr(){if(!B()){tab='slot';return rSlot()}var j=GBAL(),CI=GCUR==='coin'?'<i class="cn"></i>':'🎟',C=CASC.SCR_COST||[20,50,100,250],M=CASC.SCR_M||[1,2,3,5,20,100],live=scrCur&&!scrCur.done;
+function rScr(){if(!B()){tab='slot';return rSlot()}var j=GBAL(),CI=GCUR==='coin'?'<i class="cn"></i>':'<i class="jt"></i>',C=CASC.SCR_COST||[20,50,100,250],M=CASC.SCR_M||[1,2,3,5,20,100],live=scrCur&&!scrCur.done;
  $('main').innerHTML='<div class="scsteps"><span class="'+(!scrCur||scrCur.done?'on':'')+'"><b>1</b>Achète un ticket</span><span class="'+(live?'on':'')+'"><b>2</b>Gratte les 9 cases</span><span><b>3</b>3 de la même rareté = gagné</span></div><div class="scrw"><div class="scrtk"><div class="tkh"><span class="tkt">GRATTE &amp; GAGNE</span><span class="tkp">'+scrCost+' '+CI+'</span></div><div class="tkg" id="tkg"><div class="sgrid2">'+[0,1,2,3,4,5,6,7,8].map(scrCellH).join('')+'</div>'+(scrCur?'<canvas id="tkc"></canvas>':'<div class="tkbuy">Achète un ticket pour jouer</div>')+'</div><div class="sctl" id="sctl"></div><div class="tkf">Trouve <b>3 cartes de la même rareté</b> et tu gagnes !</div></div>'+
   '<div class="scrside">'+gcurBar()+'<div class="scrlab">Prix du ticket</div><div class="scrc2">'+C.map(function(c){return '<button class="scc'+(c===scrCost?' on':'')+'" data-sc="'+c+'"'+(live?' disabled':'')+'>'+c+'</button>'}).join('')+'</div>'+
   '<button class="scrgo" id="scrgo">'+(live?'Gratte ton ticket !':'Acheter un ticket · '+scrCost+' '+GCU())+'</button>'+(live?'<button class="scrall" id="scrall">Tout gratter d\'un coup</button>':'')+'<div class="msg" id="scrm">'+(scrCur&&scrCur.done?(scrCur.win>=0?'3 '+RPL[scrCur.win]+' ! +'+fmt(scrCur.gain)+' '+CUR:'Perdu… retente ta chance !'):j<scrCost?(GCUR==='coin'?'Pas assez de Coins.':'Pas assez de jetons : vends des doublons dans ta collection.'):'')+'</div>'+
@@ -2800,7 +2800,7 @@ function homeBeta(){if(!B())return;var m=$('main');if(!m)return;
  var mc=NOTIF.mc||0,ev=(whbHtml(0)||'').indexOf('whb on')>=0,j=S.jet||0,own=0,tot=0;CARDS.forEach(function(c,i){if(c&&c[0]!=='?'&&c[5]!==2&&(!c[5]||S.col[i])){tot++;if(S.col[i])own++}});
  var T=[['miss','#ff3d81',IC.miss,'Missions',mc?mc+' récompense'+(mc>1?'s':'')+' à récupérer':'Tes objectifs du jour et de la semaine',mc?'Récupérer':'Voir'],
   ['code','#ffcf3d',IC.roue,'Roue des runs',ev?'🔥 Événement en cours : chances x2 !':'Fais un run sur la map : 1 run = 1 tour de roue','Tourner'],
-  ['jeu','#27b4ff',IC.jeu,'Jeux','🎟 '+fmt(j)+' jetons · machine à sous et ticket à gratter','Jouer'],
+  ['jeu','#27b4ff',IC.jeu,'Jeux','<i class="jt"></i> '+fmt(j)+' jetons · machine à sous et ticket à gratter','Jouer'],
   ['col','#3ddc84',IC.col,'Ma collection',own+' / '+tot+' cartes trouvées','Ouvrir']];
  var h='<section class="htoday"><h2>Aujourd\'hui</h2><div class="htg">'+T.map(function(t){return '<button class="htc'+(t[0]==='miss'&&mc?' hot':'')+'" data-hq="'+t[0]+'" style="--hc:'+t[1]+'"><span class="hti"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+t[2]+'</svg></span><span class="htx"><b>'+t[3]+'</b><span>'+t[4]+'</span></span><span class="htb">'+t[5]+' ›</span>'+(t[0]==='miss'&&mc?'<i class="htn">'+mc+'</i>':'')+'</button>'}).join('')+'</div></section>';
  var hx=m.querySelector('.hx');if(hx)hx.insertAdjacentHTML('afterend',h);else m.insertAdjacentHTML('afterbegin',h)}
@@ -2823,7 +2823,7 @@ var GART={
 var GAMES=[['code','Roue des runs','Termine la map Fortnite, récupère ton code avec /code sur Discord et fais tourner la roue : packs, cartes, Holo…','1 run = 1 tour gratuit','#ffcf3d'],['slot','Machine à sous','Mise tes jetons, aligne les cartes. Les Holos doublent tes gains, 3 Holos = ×50.','Mise en jetons','#ff3d81'],
  ['scr','Carte à gratter','Gratte les 9 cases : 3 cartes de la même rareté et tu gagnes jusqu\'à ×100.','Ticket dès 20 jetons','#27b4ff']];
 function rJeux(){if(!B()){tab='home';return rHome()}
- $('main').innerHTML='<div class="glob-h"><div><h2>Jeux</h2><p>Gagne des Coins avec tes runs et tes doublons.</p></div><div class="glob-j"><span>Tes jetons</span><b>🎟 '+fmt(S.jet||0)+'</b><span>Tes Coins</span><b><i class="cn"></i> '+fmt(S.money||0)+'</b><button class="gjbtn" data-hq="col">Obtenir des jetons</button></div></div>'+
+ $('main').innerHTML='<div class="glob-h"><div><h2>Jeux</h2><p>Gagne des Coins avec tes runs et tes doublons.</p></div><div class="glob-j"><span>Tes jetons</span><b><i class="jt"></i> '+fmt(S.jet||0)+'</b><span>Tes Coins</span><b><i class="cn"></i> '+fmt(S.money||0)+'</b><button class="gjbtn" data-hq="col">Obtenir des jetons</button></div></div>'+
   '<div class="glob">'+GAMES.map(function(g){return '<button class="gcard" data-hq="'+g[0]+'" style="--gc:'+g[4]+'"><div class="gart">'+GART[g[0]]+'</div><div class="gtx"><h3>'+g[1]+'</h3><p>'+g[2]+'</p><div class="gft"><span class="gtag">'+g[3]+'</span><span class="gplay">Jouer ›</span></div></div></button>'}).join('')+'</div>'+
   '<div class="gnote"><b>Comment avoir des jetons ?</b> Dans ta <b>Collection</b>, vends tes doublons : ils deviennent des jetons (même valeur qu\'avant). Les jetons servent seulement aux jeux. Tu peux aussi jouer avec tes Coins. Les gains sont toujours en Coins.</div>'}
 

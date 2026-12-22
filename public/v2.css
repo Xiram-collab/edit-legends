@@ -1976,3 +1976,15 @@ html.v2 body.betanv .gsub .gsw button{border-radius:10px}
 .scrside .adsb:disabled{filter:grayscale(1);opacity:.6;box-shadow:none}
 @media(max-width:600px){.scsteps{gap:4px;margin-bottom:10px}.scsteps span{padding:5px 9px;font-size:11px;gap:5px}.scsteps span b{width:17px;height:17px;font-size:10px}
 .sctl{gap:3px}.stl span{font-size:7.5px;letter-spacing:0}.stl i{width:7px;height:7px}.scwt b{font-size:44px}.sclose{font-size:34px}}
+
+/* ===== jeton Edit Legends + porte-monnaie double (Coins / jetons) ===== */
+:root{--jet:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%235ef0ff%22/%3E%3Cstop offset=%22.5%22 stop-color=%22%237c5cff%22/%3E%3Cstop offset=%221%22 stop-color=%22%23ff3d9a%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22c%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffffff%22/%3E%3Cstop offset=%221%22 stop-color=%22%23dfe6ff%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2230%22 fill=%22%231a0f4a%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2227%22 fill=%22url(%23g)%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2223.5%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%224.5%22 stroke-dasharray=%227.4 4.9%22 opacity=%22.9%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2217%22 fill=%22%231a0f4a%22/%3E%3Cg transform=%22rotate(-12 32 32)%22%3E%3Crect x=%2224%22 y=%2220%22 width=%2216%22 height=%2223%22 rx=%223%22 fill=%22url(%23c)%22/%3E%3Crect x=%2226.5%22 y=%2222.5%22 width=%2211%22 height=%2211%22 rx=%221.8%22 fill=%22url(%23g)%22/%3E%3Crect x=%2226.5%22 y=%2236%22 width=%2211%22 height=%222.6%22 rx=%221.3%22 fill=%22%237c5cff%22/%3E%3C/g%3E%3C/svg%3E")}
+.jt{display:inline-block;width:1.15em;height:1.15em;flex:none;vertical-align:-.22em;background:var(--jet) center/contain no-repeat;filter:drop-shadow(0 1px 2px #0008)}
+.wallet{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:4px 14px 4px 8px;border-radius:16px;background:#0B1222;border:1px solid var(--line2,#2a3558);min-width:118px}
+html.v2 .wallet .purse{height:auto;padding:0;background:none!important;border:0!important;box-shadow:none!important;font-size:16px;gap:7px;line-height:1.1}
+html.v2 .wallet .purse::before{width:19px;height:19px}
+.wallet .jetb{display:flex!important;margin:0;padding:0;background:none;border:0;gap:7px;font:700 16px var(--fd);letter-spacing:.02em;color:#c9b8ff;line-height:1.1}
+.wallet .jetb .jt{width:19px;height:19px;vertical-align:0}
+.wallet .jetb b{font:inherit;color:#fff}
+@media(max-width:640px){.wallet{padding:3px 10px 3px 6px;min-width:0;border-radius:13px}html.v2 .wallet .purse,.wallet .jetb{font-size:14px;gap:5px}html.v2 .wallet .purse::before,.wallet .jetb .jt{width:16px;height:16px}}
+.wallet .jetb .jtl{margin-left:-2px}
